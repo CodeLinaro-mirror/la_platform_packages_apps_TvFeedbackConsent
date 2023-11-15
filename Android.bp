@@ -26,6 +26,22 @@ android_library {
     manifest: "AndroidManifest-res.xml",
 }
 
+prebuilt_etc {
+    name: "privapp_permissions_com.android.tv.feedbackconsent",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "privapp-permissions-com.android.tv.feedbackconsent.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "config-com.android.tv.feedbackconsent",
+    system_ext_specific: true,
+    relative_install_path: "sysconfig",
+    src: "config-com.android.tv.feedbackconsent.xml",
+    filename_from_src: true,
+}
+
 android_library {
     name: "TvFeedbackConsent-core",
     srcs: [
@@ -55,6 +71,10 @@ android_app {
     system_ext_specific: true,
     certificate: "platform",
     privileged: true,
+    required: [
+      "privapp_permissions_com.android.tv.feedbackconsent",
+      "config-com.android.tv.feedbackconsent",
+    ],
 
 }
 
