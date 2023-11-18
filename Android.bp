@@ -17,15 +17,6 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-android_library {
-    name: "TvFeedbackConsent-res",
-    resource_dirs: [
-        "res",
-    ],
-    use_resource_processor: true,
-    manifest: "AndroidManifest-res.xml",
-}
-
 prebuilt_etc {
     name: "privapp_permissions_com.android.tv.feedbackconsent",
     system_ext_specific: true,
@@ -49,12 +40,13 @@ android_library {
         "src/**/*.kt",
         "src/**/I*.aidl",
     ],
-    resource_dirs: [],
+    resource_dirs: [
+        "res",
+    ],
     use_resource_processor: true,
     static_libs: [
         "androidx.leanback_leanback-preference",
         "androidx.leanback_leanback",
-        "TvFeedbackConsent-res",
     ],
     manifest: "AndroidManifest.xml",
 }
