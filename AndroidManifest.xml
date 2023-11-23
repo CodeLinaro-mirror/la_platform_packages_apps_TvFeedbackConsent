@@ -18,17 +18,23 @@
     package="com.android.tv.feedbackconsent"
     android:sharedUserId="android.uid.system">
 
-    <application android:label="Tv Feedback Consent">
-        <service
-            android:name=".TvFeedbackConsentService"
-            android:exported="true" />
-    </application>
+  <application android:label="Tv Feedback Consent">
+    <service
+        android:name=".TvFeedbackConsentService"
+        android:exported="true" />
 
-    <!-- Required to trigger action 'bug report capture' in ActivityManagerService -->
-    <uses-feature
-        android:name="android.software.leanback"
-        android:required="false" />
+    <activity
+        android:name=".TvFeedbackConsentActivity"
+        android:exported="false"
+        android:launchMode="singleTop"
+        android:theme="@style/FeedbackConsentTheme" />
+  </application>
 
-    <uses-permission android:name="android.permission.READ_LOGS" />
-    <uses-permission android:name="android.permission.DUMP" />
+  <uses-feature
+      android:name="android.software.leanback"
+      android:required="false" />
+
+  <!-- Required to trigger action 'bug report capture' in ActivityManagerService -->
+  <uses-permission android:name="android.permission.READ_LOGS" />
+  <uses-permission android:name="android.permission.DUMP" />
 </manifest>
