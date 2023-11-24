@@ -22,7 +22,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginTop="19dp"
-    android:paddingTop="100dp"
+    android:paddingTop="81dp"
     android:paddingBottom="36dp"
     android:paddingStart="88dp"
     android:paddingEnd="88dp"
@@ -50,12 +50,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="10dp"
+        android:layout_marginTop="19dp"
         android:addStatesFromChildren="true"
         android:background="@drawable/feedback_consent_action_background"
         android:clickable="true"
         android:focusable="false"
         android:orientation="horizontal"
-        android:stateListAnimator="@animator/feedback_consent_action_animator">
+        android:stateListAnimator="@animator/feedback_consent_action_animator"
+        android:visibility="gone" >
 
       <LinearLayout
           android:id="@+id/system_logs_text"
@@ -98,7 +100,8 @@
         android:clickable="true"
         android:focusable="false"
         android:orientation="horizontal"
-        android:stateListAnimator="@animator/feedback_consent_action_animator">
+        android:stateListAnimator="@animator/feedback_consent_action_animator"
+        android:visibility="gone" >
 
       <LinearLayout
           android:id="@+id/bugreport_text"
@@ -138,6 +141,7 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:layout_weight="0.67"
+      android:layout_marginTop="19dp"
       android:clipChildren="false"
       android:clipToPadding="false"
       android:orientation="vertical">
