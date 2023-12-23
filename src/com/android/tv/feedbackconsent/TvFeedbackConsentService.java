@@ -16,6 +16,7 @@
 
 package com.android.tv.feedbackconsent;
 
+import android.Manifest;
 import android.app.Service;
 import android.content.Intent;
 import android.content.ActivityNotFoundException;
@@ -27,6 +28,7 @@ import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
 import android.os.RemoteException;
 import android.util.Log;
+import android.annotation.RequiresPermission;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import androidx.core.util.Preconditions;
@@ -52,6 +54,7 @@ public final class TvFeedbackConsentService extends Service {
         boolean mBugreportRequested = false;
         boolean mSystemLogsRequested = false;
 
+        @RequiresPermission(allOf = {Manifest.permission.DUMP, Manifest.permission.READ_LOGS})
         @Override
         public void getDiagnosticInformation(
                 @Nullable ParcelFileDescriptor bugreportFd,
