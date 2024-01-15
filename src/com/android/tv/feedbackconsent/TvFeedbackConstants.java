@@ -24,6 +24,7 @@ public final class TvFeedbackConstants {
     public static final int RESULT_CODE_OK = 0;
     public static final String SYSTEM_LOG_REQUESTED = "SYSTEM_LOG_REQUESTED";
     public static final String SYSTEM_LOG_CONSENT = "SYSTEM_LOG_CONSENT";
+    public static final String SYSTEM_LOGS = "SYSTEM_LOGS";
     public static final String BUGREPORT_REQUESTED = "BUGREPORT_REQUESTED";
     public static final String BUGREPORT_CONSENT = "BUGREPORT_CONSENT";
     public static final String CONSENT_RECEIVER = "CONSENT_RECEIVER";
