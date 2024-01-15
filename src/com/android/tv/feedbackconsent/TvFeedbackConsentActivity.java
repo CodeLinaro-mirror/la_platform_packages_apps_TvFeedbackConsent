@@ -24,25 +24,20 @@ import android.content.Intent;
 import android.view.View;
 import android.widget.Switch;
 
-import java.util.ArrayList;
-
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOG_REQUESTED;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOG_CONSENT;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_CONSENT;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOG_CONSENT;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOG_REQUESTED;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
 
 public class TvFeedbackConsentActivity extends Activity {
 
     private static final String TAG = TvFeedbackConsentActivity.class.getSimpleName();
-    private static ResultReceiver resultReceiver;
-    private boolean systemLogRequested;
-    private boolean bugreportRequested;
-    private boolean sendLogs;
-    private boolean sendBugreport;
-    private TvFeedbackConsentDataCollector tvFeedbackDataCollector;
+    private static ResultReceiver resultReceiver = null;
+    private boolean systemLogRequested = false;
+    private boolean bugreportRequested = true;
+    private boolean resultSent = false;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -55,8 +50,8 @@ public class TvFeedbackConsentActivity extends Activity {
             Log.e(TAG, "Consent screen requested without requesting any data.");
             this.onStop();
         }
-        setContentView(R.layout.tv_feedback_consent);
-        tvFeedbackDataCollector = new TvFeedbackConsentDataCollector();
+        View view = getLayoutInflater().inflate(R.layout.tv_feedback_consent, null);
+        setContentView(view);
         onViewCreated();
     }
 
@@ -77,8 +72,7 @@ public class TvFeedbackConsentActivity extends Activity {
             systemLogsRow.setVisibility(View.VISIBLE);
             View systemLogsSwitch = requireViewById(R.id.system_logs_switch);
             systemLogsSwitch.setOnFocusChangeListener(
-                (v, focused) -> systemLogsRow.setSelected(focused));
-            tvFeedbackDataCollector.collectSystemLogs( /* numLines= */ 10000);
+                    (v, focused) -> systemLogsRow.setSelected(focused));
         }
 
         if (bugreportRequested) {
@@ -86,17 +80,18 @@ public class TvFeedbackConsentActivity extends Activity {
             bugreportRow.setVisibility(View.VISIBLE);
             View bugreportSwitch = requireViewById(R.id.bugreport_switch);
             bugreportSwitch.setOnFocusChangeListener(
-                (v, focused) -> bugreportRow.setSelected(focused));
+                    (v, focused) -> bugreportRow.setSelected(focused));
         }
     }
 
     private void onNextButtonClicked(View view) {
-        sendLogs = ((Switch) requireViewById(R.id.system_logs_switch)).isChecked();
-        sendBugreport = ((Switch) requireViewById(R.id.bugreport_switch)).isChecked();
+        boolean sendLogs = ((Switch) requireViewById(R.id.system_logs_switch)).isChecked();
+        boolean sendBugreport = ((Switch) requireViewById(R.id.bugreport_switch)).isChecked();
+        sendResult(sendLogs, sendBugreport);
         finish();
     }
 
-    private void sendResult() {
+    private void sendResult(boolean sendLogs, boolean sendBugreport) {
         if (resultReceiver == null) {
             Log.w(TAG, "Activity intent does not contain a result receiver");
             return;
@@ -104,13 +99,9 @@ public class TvFeedbackConsentActivity extends Activity {
         Bundle bundle = new Bundle();
         bundle.putSerializable(SYSTEM_LOG_CONSENT, sendLogs);
         bundle.putSerializable(BUGREPORT_CONSENT, sendBugreport);
-        if (sendLogs) {
-            bundle.putStringArrayList(SYSTEM_LOGS,
-                new ArrayList<>(tvFeedbackDataCollector.getSystemLogs()));
-        }
-
         try {
             resultReceiver.send(RESULT_CODE_OK, bundle);
+            resultSent = true;
         } catch (Exception e) {
             Log.e(TAG, "Exception in sending result: ", e);
         }
@@ -118,7 +109,11 @@ public class TvFeedbackConsentActivity extends Activity {
 
     @Override
     public void onStop() {
-        sendResult();
+        // Activity dismissed without clicking on the next button.
+        if (!resultSent) {
+            sendResult(/* sendLogs = */ false, /* sendBugreport = */ false);
+        }
         super.onStop();
     }
 }
+
