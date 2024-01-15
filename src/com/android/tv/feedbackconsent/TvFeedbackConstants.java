@@ -21,11 +21,13 @@ package com.android.tv.feedbackconsent;
  */
 public final class TvFeedbackConstants {
 
-    public static final int RESULT_CODE_OK = 0;
-    public static final String SYSTEM_LOG_REQUESTED = "SYSTEM_LOG_REQUESTED";
-    public static final String SYSTEM_LOG_CONSENT = "SYSTEM_LOG_CONSENT";
-    public static final String BUGREPORT_REQUESTED = "BUGREPORT_REQUESTED";
     public static final String BUGREPORT_CONSENT = "BUGREPORT_CONSENT";
+    public static final String BUGREPORT_KEY = "BUGREPORT_KEY";
+    public static final String BUGREPORT_REQUESTED = "BUGREPORT_REQUESTED";
     public static final String CONSENT_RECEIVER = "CONSENT_RECEIVER";
+    public static final int RESULT_CODE_OK = 0;
+    public static final String SYSTEM_LOGS_CONSENT = "SYSTEM_LOGS_CONSENT";
+    public static final String SYSTEM_LOGS_KEY = "SYSTEM_LOGS_KEY";
+    public static final String SYSTEM_LOGS_REQUESTED = "SYSTEM_LOGS_REQUESTED";
 
 }
