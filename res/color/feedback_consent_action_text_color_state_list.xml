@@ -13,6 +13,9 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<manifest package="com.android.tv.feedbackconsent.res">
-    <application />
-</manifest>
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:color="@color/feedback_consent_action_focused" android:state_selected="true" />
+  <item android:color="@color/feedback_consent_action_focused" android:state_focused="true" />
+  <item android:color="@color/feedback_consent_action_unfocused" />
+</selector>
