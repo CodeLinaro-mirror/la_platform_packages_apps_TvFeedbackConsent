@@ -16,6 +16,12 @@
 
 package com.android.tv.feedbackconsent;
 
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_CONSENT;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_KEY;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_REQUESTED;
+
 import android.Manifest;
 import android.app.Service;
 import android.content.Intent;
@@ -33,16 +39,14 @@ import android.annotation.NonNull;
 import android.annotation.Nullable;
 import androidx.core.util.Preconditions;
 
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOG_REQUESTED;
+import java.util.ArrayList;
 
 public final class TvFeedbackConsentService extends Service {
 
     private static final String TAG = TvFeedbackConsentService.class.getSimpleName();
 
     final TvDiagnosticInformationManagerBinder tvDiagnosticInformationBinder =
-            new TvDiagnosticInformationManagerBinder();
+        new TvDiagnosticInformationManagerBinder();
 
     @Override
     public IBinder onBind(Intent intent) {
@@ -50,16 +54,17 @@ public final class TvFeedbackConsentService extends Service {
     }
 
     private final class TvDiagnosticInformationManagerBinder extends
-            ITvDiagnosticInformationManager.Stub {
+        ITvDiagnosticInformationManager.Stub {
+
         boolean mBugreportRequested = false;
         boolean mSystemLogsRequested = false;
 
         @RequiresPermission(allOf = {Manifest.permission.DUMP, Manifest.permission.READ_LOGS})
         @Override
         public void getDiagnosticInformation(
-                @Nullable ParcelFileDescriptor bugreportFd,
-                @Nullable ParcelFileDescriptor systemLogsFd,
-                @NonNull ITvDiagnosticInformationManagerCallback tvFeedbackConsentCallback) {
+            @Nullable ParcelFileDescriptor bugreportFd,
+            @Nullable ParcelFileDescriptor systemLogsFd,
+            @NonNull ITvDiagnosticInformationManagerCallback tvFeedbackConsentCallback) {
             Preconditions.checkNotNull(tvFeedbackConsentCallback);
             if (bugreportFd != null) {
                 mBugreportRequested = true;
@@ -68,17 +73,17 @@ public final class TvFeedbackConsentService extends Service {
                 mSystemLogsRequested = true;
             }
             Preconditions.checkArgument(mBugreportRequested || mSystemLogsRequested,
-                    "No Diagnostic information requested: " +
-                            "Both bugreportFd and systemLogsFd cannot be null");
+                "No Diagnostic information requested: " +
+                    "Both bugreportFd and systemLogsFd cannot be null");
 
             ResultReceiver mResultReceiver = createResultReceiver(tvFeedbackConsentCallback);
             displayConsentScreen(mResultReceiver);
         }
 
         private ResultReceiver createResultReceiver(
-                ITvDiagnosticInformationManagerCallback mTvFeedbackConsentCallback) {
+            ITvDiagnosticInformationManagerCallback mTvFeedbackConsentCallback) {
             return new ResultReceiver(
-                    new Handler(Looper.getMainLooper())) {
+                new Handler(Looper.getMainLooper())) {
                 @Override
                 protected void onReceiveResult(int resultCode, Bundle resultData) {
                     if (mTvFeedbackConsentCallback == null) {
@@ -91,7 +96,24 @@ public final class TvFeedbackConsentService extends Service {
                             mTvFeedbackConsentCallback.onBugreportError("NOT_IMPLEMENTED");
                         }
                         if (mSystemLogsRequested) {
-                            mTvFeedbackConsentCallback.onSystemLogsError("NOT_IMPLEMENTED");
+                            boolean systemLogsConsent = resultData.getBoolean(SYSTEM_LOGS_CONSENT,
+                                false);
+                            ArrayList<String> mSystemLogs = resultData.getStringArrayList(
+                                SYSTEM_LOGS_KEY);
+
+                            if (!systemLogsConsent) {
+                                mTvFeedbackConsentCallback.onSystemLogsError(
+                                    mTvFeedbackConsentCallback.
+                                        SYSTEM_LOGS_ERROR_USER_CONSENT_DENIED);
+                            } else if (mSystemLogs == null || mSystemLogs.size() == 0) {
+                                mTvFeedbackConsentCallback.onSystemLogsError(
+                                    mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_RUNTIME);
+
+                            } else {
+                                mTvFeedbackConsentCallback.onSystemLogsError(
+                                    mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_NOT_IMPLEMENTED);
+                            }
+
                         }
                     } catch (RemoteException e) {
                         throw new RuntimeException(e);
@@ -102,10 +124,10 @@ public final class TvFeedbackConsentService extends Service {
 
         private void displayConsentScreen(ResultReceiver mResultReceiver) {
             Intent consentIntent = new Intent(
-                    TvFeedbackConsentService.this, TvFeedbackConsentActivity.class);
+                TvFeedbackConsentService.this, TvFeedbackConsentActivity.class);
             consentIntent.putExtra(CONSENT_RECEIVER, mResultReceiver);
             consentIntent.putExtra(BUGREPORT_REQUESTED, mBugreportRequested);
-            consentIntent.putExtra(SYSTEM_LOG_REQUESTED, mSystemLogsRequested);
+            consentIntent.putExtra(SYSTEM_LOGS_REQUESTED, mSystemLogsRequested);
             consentIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
             try {
