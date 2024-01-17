@@ -16,6 +16,7 @@
 
 package com.android.tv.feedbackconsent;
 
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_CONSENT;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
@@ -67,6 +68,7 @@ public final class TvFeedbackConsentService extends Service {
         private boolean mSystemLogsConsented;
         private ITvDiagnosticInformationManagerCallback mTvFeedbackConsentCallback;
         private FileDescriptor mSystemLogsFd;
+        private ParcelFileDescriptor mBugreportFd;
 
         @RequiresPermission(allOf = {Manifest.permission.DUMP, Manifest.permission.READ_LOGS})
         @Override
@@ -78,6 +80,7 @@ public final class TvFeedbackConsentService extends Service {
             mTvFeedbackConsentCallback = tvFeedbackConsentCallback;
             if (bugreportFd != null) {
                 mBugreportRequested = true;
+                mBugreportFd = bugreportFd;
             }
             if (systemLogsFd != null) {
                 mSystemLogsRequested = true;
@@ -101,20 +104,20 @@ public final class TvFeedbackConsentService extends Service {
                         return;
                     }
 
-                    try {
-                        if (mBugreportRequested) {
-                            mTvFeedbackConsentCallback.onBugreportError("NOT_IMPLEMENTED");
-                        }
-                        if (mSystemLogsRequested) {
-                            mSystemLogsConsented = resultData.getBoolean(SYSTEM_LOGS_CONSENT,
-                                false);
-                            List<String> systemLogs = resultData.getStringArrayList(
-                                SYSTEM_LOGS_KEY);
+                    if (mBugreportRequested) {
+                        TvFeedbackBugreportHelper.startBugreport(
+                            resultData.getBoolean(BUGREPORT_CONSENT, false),
+                            TvFeedbackConsentService.this,
+                            mTvFeedbackConsentCallback,
+                            mBugreportFd);
+                    }
+                    if (mSystemLogsRequested) {
+                        mSystemLogsConsented = resultData.getBoolean(SYSTEM_LOGS_CONSENT,
+                            false);
+                        List<String> systemLogs = resultData.getStringArrayList(
+                            SYSTEM_LOGS_KEY);
 
-                            processSystemLogs(systemLogs);
-                        }
-                    } catch (RemoteException e) {
-                        throw new RuntimeException(e);
+                        processSystemLogs(systemLogs);
                     }
                 }
             };
