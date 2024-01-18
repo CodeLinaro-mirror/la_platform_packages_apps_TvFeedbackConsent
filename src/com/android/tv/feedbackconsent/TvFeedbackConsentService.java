@@ -18,6 +18,7 @@ package com.android.tv.feedbackconsent;
 
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_CONSENT;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_KEY;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_REQUESTED;
@@ -37,9 +38,14 @@ import android.util.Log;
 import android.annotation.RequiresPermission;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
+
 import androidx.core.util.Preconditions;
 
-import java.util.ArrayList;
+import java.io.File;
+import java.io.FileDescriptor;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.List;
 
 public final class TvFeedbackConsentService extends Service {
 
@@ -56,8 +62,11 @@ public final class TvFeedbackConsentService extends Service {
     private final class TvDiagnosticInformationManagerBinder extends
         ITvDiagnosticInformationManager.Stub {
 
-        boolean mBugreportRequested = false;
-        boolean mSystemLogsRequested = false;
+        private boolean mSystemLogsRequested;
+        private boolean mBugreportRequested;
+        private boolean mSystemLogsConsented;
+        private ITvDiagnosticInformationManagerCallback mTvFeedbackConsentCallback;
+        private FileDescriptor mSystemLogsFd;
 
         @RequiresPermission(allOf = {Manifest.permission.DUMP, Manifest.permission.READ_LOGS})
         @Override
@@ -66,22 +75,23 @@ public final class TvFeedbackConsentService extends Service {
             @Nullable ParcelFileDescriptor systemLogsFd,
             @NonNull ITvDiagnosticInformationManagerCallback tvFeedbackConsentCallback) {
             Preconditions.checkNotNull(tvFeedbackConsentCallback);
+            mTvFeedbackConsentCallback = tvFeedbackConsentCallback;
             if (bugreportFd != null) {
                 mBugreportRequested = true;
             }
             if (systemLogsFd != null) {
                 mSystemLogsRequested = true;
+                mSystemLogsFd = systemLogsFd.getFileDescriptor();
             }
             Preconditions.checkArgument(mBugreportRequested || mSystemLogsRequested,
                 "No Diagnostic information requested: " +
                     "Both bugreportFd and systemLogsFd cannot be null");
 
-            ResultReceiver mResultReceiver = createResultReceiver(tvFeedbackConsentCallback);
-            displayConsentScreen(mResultReceiver);
+            ResultReceiver resultReceiver = createResultReceiver();
+            displayConsentScreen(resultReceiver);
         }
 
-        private ResultReceiver createResultReceiver(
-            ITvDiagnosticInformationManagerCallback mTvFeedbackConsentCallback) {
+        private ResultReceiver createResultReceiver() {
             return new ResultReceiver(
                 new Handler(Looper.getMainLooper())) {
                 @Override
@@ -96,24 +106,12 @@ public final class TvFeedbackConsentService extends Service {
                             mTvFeedbackConsentCallback.onBugreportError("NOT_IMPLEMENTED");
                         }
                         if (mSystemLogsRequested) {
-                            boolean systemLogsConsent = resultData.getBoolean(SYSTEM_LOGS_CONSENT,
+                            mSystemLogsConsented = resultData.getBoolean(SYSTEM_LOGS_CONSENT,
                                 false);
-                            ArrayList<String> mSystemLogs = resultData.getStringArrayList(
+                            List<String> systemLogs = resultData.getStringArrayList(
                                 SYSTEM_LOGS_KEY);
 
-                            if (!systemLogsConsent) {
-                                mTvFeedbackConsentCallback.onSystemLogsError(
-                                    mTvFeedbackConsentCallback.
-                                        SYSTEM_LOGS_ERROR_USER_CONSENT_DENIED);
-                            } else if (mSystemLogs == null || mSystemLogs.size() == 0) {
-                                mTvFeedbackConsentCallback.onSystemLogsError(
-                                    mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_RUNTIME);
-
-                            } else {
-                                mTvFeedbackConsentCallback.onSystemLogsError(
-                                    mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_NOT_IMPLEMENTED);
-                            }
-
+                            processSystemLogs(systemLogs);
                         }
                     } catch (RemoteException e) {
                         throw new RuntimeException(e);
@@ -122,10 +120,57 @@ public final class TvFeedbackConsentService extends Service {
             };
         }
 
-        private void displayConsentScreen(ResultReceiver mResultReceiver) {
+        private void processSystemLogs(List<String> systemLogs) {
+            int systemLogsResultCode;
+            if (mSystemLogsFd == null || !mSystemLogsFd.valid()) {
+                systemLogsResultCode = mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_INVALID_INPUT;
+                Log.d(TAG, "Invalid system logs file descriptor");
+            } else if (!mSystemLogsConsented) {
+                systemLogsResultCode =
+                    mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_USER_CONSENT_DENIED;
+                Log.d(TAG, "User denied consent to share system logs");
+            } else if (systemLogs == null || systemLogs.isEmpty()) {
+                systemLogsResultCode = mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_RUNTIME;
+                Log.d(TAG, "Error generating system logs");
+            } else {
+                systemLogsResultCode = copySystemLogsToFd(systemLogs);
+            }
+
+            try {
+                if (systemLogsResultCode == RESULT_CODE_OK) {
+                    mTvFeedbackConsentCallback.onSystemLogsFinished();
+                    Log.d(TAG, "System logs generated and returned successfully.");
+                } else {
+                    mTvFeedbackConsentCallback.onSystemLogsError(systemLogsResultCode);
+                }
+
+            } catch (RemoteException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        private int copySystemLogsToFd(List<String> systemLogs) {
+            try {
+                File systemLogsFile = ParcelFileDescriptor.getFile(mSystemLogsFd);
+                if (!systemLogsFile.canWrite()) {
+                    return mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_INVALID_INPUT;
+                }
+                FileWriter writer = new FileWriter(systemLogsFile);
+                for (String str : systemLogs) {
+                    writer.write(str + System.lineSeparator());
+                }
+                writer.close();
+                return RESULT_CODE_OK;
+            } catch (IOException e) {
+                Log.e(TAG, "Error copying system logs", e);
+                return mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_WRITE_FAILED;
+            }
+        }
+
+        private void displayConsentScreen(ResultReceiver resultReceiver) {
             Intent consentIntent = new Intent(
                 TvFeedbackConsentService.this, TvFeedbackConsentActivity.class);
-            consentIntent.putExtra(CONSENT_RECEIVER, mResultReceiver);
+            consentIntent.putExtra(CONSENT_RECEIVER, resultReceiver);
             consentIntent.putExtra(BUGREPORT_REQUESTED, mBugreportRequested);
             consentIntent.putExtra(SYSTEM_LOGS_REQUESTED, mSystemLogsRequested);
             consentIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
