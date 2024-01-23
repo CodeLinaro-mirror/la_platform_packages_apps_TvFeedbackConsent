@@ -32,13 +32,21 @@ interface ITvDiagnosticInformationManagerCallback {
     */
     oneway void onSystemLogsFinished();
 
+    const int SYSTEM_LOGS_ERROR_INVALID_INPUT = 1;
+    const int SYSTEM_LOGS_ERROR_RUNTIME = 2;
+    const int SYSTEM_LOGS_ERROR_USER_CONSENT_DENIED = 3;
+    const int SYSTEM_LOGS_ERROR_USER_CONSENT_TIMED_OUT = 4;
+    const int SYSTEM_LOGS_ERROR_ANOTHER_REQUEST_IN_PROGRESS = 5;
+    const int SYSTEM_LOGS_ERROR_NOT_IMPLEMENTED = 6;
+
     /**
     * Called when user denies consent to sharing system logs or system logs
     * generation results in failure.
     *
     * @param error Information regarding the error
     */
-    oneway void onSystemLogsError(String error);
+
+    oneway void onSystemLogsError(int systemLogsErrorCode);
 
     /**
     * Called when user consents to sharing bugreport,
