@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  ~ Copyright (C) 2023 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+   -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="feedback_system_logs_title_text" msgid="5484795328789956921">"സിസ്റ്റം ലോഗുകൾ ഉൾപ്പെടുത്തുക"</string>
+    <string name="feedback_system_logs_legal_text" msgid="2326434265950346947">"സിസ്റ്റം ലോഗുകൾ പങ്കിടുകയാണെങ്കിൽ, ഉപയോക്തൃനാമങ്ങൾ, ലൊക്കേഷൻ, ഉപകരണ ഐഡികൾ, നെറ്റ്‌വർക്ക് വിവരങ്ങൾ പോലുള്ള വിശദാംശങ്ങൾ നിങ്ങൾ Google-ന് അയച്ചേക്കാം. സാങ്കേതിക പ്രശ്നങ്ങൾ പരിഹരിക്കാനും സേവനങ്ങൾ മെച്ചപ്പെടുത്താനും Google ഇത് ഉപയോഗിക്കുന്നു."</string>
+    <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"ബഗ് റിപ്പോർട്ട് ഉൾപ്പെടുത്തുക"</string>
+    <string name="feedback_bugreport_legal_text" msgid="1196060397398091641">"നിങ്ങളുടെ ഉപകരണത്തെക്കുറിച്ചുള്ള വ്യക്തിപരമായ വിവരങ്ങളോ ആപ്പുകൾ ലോഗ് ചെയ്യുന്ന വിവരങ്ങളോ ഉൾപ്പെടുന്നു, നിങ്ങൾ വിശ്വസിക്കുന്ന ആളുകളുമായും ആപ്പുകളുമായും മാത്രം ബഗ് റിപ്പോർട്ടുകൾ പങ്കിടുക."</string>
+    <string name="next" msgid="3308587969183798652">"അടുത്തത്"</string>
+    <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"സിസ്റ്റം ലോഗുകൾ കാണുക"</string>
+    <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"സിസ്റ്റം ലോഗുകൾ"</string>
+    <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"നിങ്ങളുടെ ഫീഡ്ബാക്കിലെ പ്രശ്‌നം പരിഹരിക്കുന്നതിന് ഞങ്ങൾക്ക് ആവശ്യമായ വിവരങ്ങൾ ഈ ലോഗുകളിൽ അടങ്ങിയിരിക്കുന്നു."</string>
+</resources>
