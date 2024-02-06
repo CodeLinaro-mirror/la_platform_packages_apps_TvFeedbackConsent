@@ -135,7 +135,7 @@ public class TvFeedbackConsentActivity extends Activity implements
         Bundle bundle = new Bundle();
         bundle.putSerializable(SYSTEM_LOGS_CONSENT, sendLogs);
         bundle.putSerializable(BUGREPORT_CONSENT, sendBugreport);
-        if (sendLogs) {
+        if (systemLogRequested && sendLogs) {
             bundle.putStringArrayList(SYSTEM_LOGS_KEY,
                     new ArrayList<>(tvFeedbackDataCollector.getSystemLogs()));
         }

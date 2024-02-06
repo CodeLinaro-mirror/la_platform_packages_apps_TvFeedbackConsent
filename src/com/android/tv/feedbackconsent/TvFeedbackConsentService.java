@@ -78,6 +78,8 @@ public final class TvFeedbackConsentService extends Service {
             @NonNull ITvDiagnosticInformationManagerCallback tvFeedbackConsentCallback) {
             Preconditions.checkNotNull(tvFeedbackConsentCallback);
             mTvFeedbackConsentCallback = tvFeedbackConsentCallback;
+            mBugreportRequested = false;
+            mSystemLogsRequested = false;
             if (bugreportFd != null) {
                 mBugreportRequested = true;
                 mBugreportFd = bugreportFd;

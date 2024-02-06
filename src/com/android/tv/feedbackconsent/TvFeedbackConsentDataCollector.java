@@ -19,7 +19,7 @@ final class TvFeedbackConsentDataCollector {
 
     private static final String TAG = TvFeedbackConsentDataCollector.class.getSimpleName();
 
-    private List<String> mSystemLogs;
+    private List<String> mSystemLogs = new ArrayList<>(0);
     private final TvFeedbackConsentDataCollectorCallback mDataCollectorCallback;
 
     TvFeedbackConsentDataCollector(TvFeedbackConsentDataCollectorCallback callback) {
