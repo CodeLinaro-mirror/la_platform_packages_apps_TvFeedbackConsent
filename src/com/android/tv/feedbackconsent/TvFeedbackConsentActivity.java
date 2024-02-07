@@ -33,8 +33,11 @@ import android.view.View;
 import android.widget.Switch;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-public class TvFeedbackConsentActivity extends Activity {
+public class TvFeedbackConsentActivity extends Activity implements
+        TvFeedbackConsentDataCollector.TvFeedbackConsentDataCollectorCallback {
 
     private static final String TAG = TvFeedbackConsentActivity.class.getSimpleName();
     private static ResultReceiver resultReceiver;
@@ -42,6 +45,10 @@ public class TvFeedbackConsentActivity extends Activity {
     private boolean bugreportRequested;
     private boolean sendLogs;
     private boolean sendBugreport;
+
+    private static final List<String> systemLogsLoadingText = Collections.singletonList(
+            "Loading, please wait.....");
+    TvFeedbackConsentInformationDialog viewLogsDialog;
     private TvFeedbackConsentDataCollector tvFeedbackDataCollector;
 
     @Override
@@ -56,7 +63,6 @@ public class TvFeedbackConsentActivity extends Activity {
             this.onStop();
         }
         setContentView(R.layout.tv_feedback_consent);
-        tvFeedbackDataCollector = new TvFeedbackConsentDataCollector();
         onViewCreated();
     }
 
@@ -77,8 +83,8 @@ public class TvFeedbackConsentActivity extends Activity {
             systemLogsRow.setVisibility(View.VISIBLE);
             View systemLogsSwitch = requireViewById(R.id.system_logs_switch);
             systemLogsSwitch.setOnFocusChangeListener(
-                (v, focused) -> systemLogsRow.setSelected(focused));
-            tvFeedbackDataCollector.collectSystemLogs( /* numLines= */ 10000);
+                    (v, focused) -> systemLogsRow.setSelected(focused));
+            prepareSystemLogs();
         }
 
         if (bugreportRequested) {
@@ -86,8 +92,33 @@ public class TvFeedbackConsentActivity extends Activity {
             bugreportRow.setVisibility(View.VISIBLE);
             View bugreportSwitch = requireViewById(R.id.bugreport_switch);
             bugreportSwitch.setOnFocusChangeListener(
-                (v, focused) -> bugreportRow.setSelected(focused));
+                    (v, focused) -> bugreportRow.setSelected(focused));
         }
+    }
+
+    private void prepareSystemLogs() {
+        viewLogsDialog = new TvFeedbackConsentInformationDialog(
+                TvFeedbackConsentActivity.this,
+                R.style.ViewLogsDialogTheme,
+                R.layout.view_system_logs_dialog,
+                systemLogsLoadingText);
+        viewLogsDialog.create();
+
+        View viewLogsButton = requireViewById(R.id.view_logs_button);
+        viewLogsButton.setOnClickListener((v) -> viewLogsDialog.show());
+        viewLogsButton.setVisibility(View.VISIBLE);
+
+        tvFeedbackDataCollector = new TvFeedbackConsentDataCollector(this);
+        tvFeedbackDataCollector.collectSystemLogs(/* numLines= */ 10000);
+    }
+
+    @Override
+    public void onSystemLogsReady() {
+        if (!systemLogRequested || tvFeedbackDataCollector == null || viewLogsDialog == null) {
+            return;
+        }
+        List<String> systemLogs = tvFeedbackDataCollector.getSystemLogs();
+        viewLogsDialog.updateRecyclerView(systemLogs);
     }
 
     private void onNextButtonClicked(View view) {
@@ -104,9 +135,9 @@ public class TvFeedbackConsentActivity extends Activity {
         Bundle bundle = new Bundle();
         bundle.putSerializable(SYSTEM_LOGS_CONSENT, sendLogs);
         bundle.putSerializable(BUGREPORT_CONSENT, sendBugreport);
-        if (sendLogs) {
+        if (systemLogRequested && sendLogs) {
             bundle.putStringArrayList(SYSTEM_LOGS_KEY,
-                new ArrayList<>(tvFeedbackDataCollector.getSystemLogs()));
+                    new ArrayList<>(tvFeedbackDataCollector.getSystemLogs()));
         }
 
         try {

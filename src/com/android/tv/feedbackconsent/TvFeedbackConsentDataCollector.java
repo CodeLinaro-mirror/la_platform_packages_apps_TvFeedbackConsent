@@ -19,23 +19,19 @@ final class TvFeedbackConsentDataCollector {
 
     private static final String TAG = TvFeedbackConsentDataCollector.class.getSimpleName();
 
-    private List<String> systemLogs;
-    private boolean systemLogsReady = false;
+    private List<String> mSystemLogs = new ArrayList<>(0);
+    private final TvFeedbackConsentDataCollectorCallback mDataCollectorCallback;
+
+    TvFeedbackConsentDataCollector(TvFeedbackConsentDataCollectorCallback callback) {
+        mDataCollectorCallback = callback;
+    }
 
     public List<String> getSystemLogs() {
-        return systemLogs;
+        return mSystemLogs;
     }
 
     private void setSystemLogs(List<String> systemLogs) {
-        this.systemLogs = systemLogs;
-    }
-
-    public boolean isSystemLogsReady() {
-        return systemLogsReady;
-    }
-
-    private void setSystemLogsReady(boolean systemLogsReady) {
-        this.systemLogsReady = systemLogsReady;
+        this.mSystemLogs = systemLogs;
     }
 
     /**
@@ -45,7 +41,7 @@ final class TvFeedbackConsentDataCollector {
         List<String> systemLogsCommand =
                 Arrays.asList("logcat", "-d", "-v", "time", "-t", String.valueOf(numLines));
         setSystemLogs(runCommand(systemLogsCommand));
-        setSystemLogsReady(true);
+        mDataCollectorCallback.onSystemLogsReady();
     }
 
     @NonNull
@@ -66,5 +62,17 @@ final class TvFeedbackConsentDataCollector {
             Log.e(TAG, "Caught exception while running command.", e);
         }
         return output;
+    }
+
+    /**
+     * Interface defining callbacks for data collection.
+     *
+     * @hide
+     */
+    interface TvFeedbackConsentDataCollectorCallback {
+        /**
+         * Callback invoked when system Logs are ready
+         */
+        void onSystemLogsReady();
     }
 }
