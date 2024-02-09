@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  ~ Copyright (C) 2023 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+   -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="feedback_system_logs_title_text" msgid="5484795328789956921">"सिस्टम लॉग शामिल करें"</string>
+    <string name="feedback_system_logs_legal_text" msgid="2326434265950346947">"सिस्टम लॉग शेयर करने पर, आपको Google को कुछ जानकारी भेजनी पड़ सकती है. जैसे, उपयोगकर्ता नाम, जगह, डिवाइस आईडी, और नेटवर्क की जानकारी. Google इसका इस्तेमाल तकनीकी समस्याओं को हल करने और सेवाओं को बेहतर बनाने के लिए करता है."</string>
+    <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"गड़बड़ी की रिपोर्ट शामिल करें"</string>
+    <string name="feedback_bugreport_legal_text" msgid="1196060397398091641">"इस रिपोर्ट में आपके डिवाइस के बारे में या ऐप्लिकेशन की ओर से लॉग की गई निजी जानकारी शामिल होती है. यह रिपोर्ट, सिर्फ़ उन लोगों और ऐप्लिकेशन के साथ शेयर करें जिन पर आपको भरोसा है."</string>
+    <string name="next" msgid="3308587969183798652">"आगे बढ़ें"</string>
+    <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"सिस्टम लॉग देखें"</string>
+    <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"सिस्टम लॉग"</string>
+    <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"आपके सुझाव, शिकायत या राय पर कार्रवाई करने के लिए, हमें इन लॉग में मौजूद जानकारी की ज़रूरत होती है."</string>
+</resources>
