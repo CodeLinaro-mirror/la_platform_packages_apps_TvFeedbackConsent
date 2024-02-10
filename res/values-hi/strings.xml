@@ -25,4 +25,8 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"सिस्टम लॉग देखें"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"सिस्टम लॉग"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"आपके सुझाव, शिकायत या राय पर कार्रवाई करने के लिए, हमें इन लॉग में मौजूद जानकारी की ज़रूरत होती है."</string>
+    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
+    <skip />
+    <!-- no translation found for loading (1709842456101615353) -->
+    <skip />
 </resources>

@@ -25,4 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Zobacz dzienniki systemowe"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Dzienniki systemowe"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Te dzienniki zawierają informacje, które pozwolą nam odnieść się do Twoich opinii."</string>
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Aby wrócić, naciśnij przycisk WSTECZ."</string>
+    <string name="loading" msgid="1709842456101615353">"Wczytuję"</string>
 </resources>
