@@ -25,4 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"システムログを表示"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"システムログ"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"これらのログには、お客様からのフィードバックに対処するために必要な情報が含まれています。"</string>
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"前の画面に戻るには [戻る] ボタンを押します。"</string>
+    <string name="loading" msgid="1709842456101615353">"読み込んでいます"</string>
 </resources>
