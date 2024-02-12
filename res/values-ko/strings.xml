@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  ~ Copyright (C) 2023 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+   -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="feedback_system_logs_title_text" msgid="5484795328789956921">"시스템 로그 포함"</string>
+    <string name="feedback_system_logs_legal_text" msgid="2326434265950346947">"시스템 로그를 공유하면 사용자 이름, 위치, 기기 ID, 네트워크 정보와 같은 세부정보가 Google에 전송될 수 있습니다. Google은 기술적인 문제를 해결하고 서비스를 개선하는 데 이러한 정보를 사용합니다."</string>
+    <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"버그 신고 포함"</string>
+    <string name="feedback_bugreport_legal_text" msgid="1196060397398091641">"버그 신고에는 기기에 관한 개인 정보나 앱에서 기록한 개인 정보가 포함되므로 신뢰할 수 있는 사람 및 앱에 한해 공유해야 합니다."</string>
+    <string name="next" msgid="3308587969183798652">"다음"</string>
+    <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"시스템 로그 보기"</string>
+    <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"시스템 로그"</string>
+    <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"이 로그에는 사용자의 의견을 처리하는 데 필요한 정보가 포함되어 있습니다."</string>
+</resources>

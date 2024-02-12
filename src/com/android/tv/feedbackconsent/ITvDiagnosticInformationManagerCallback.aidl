@@ -73,7 +73,7 @@ interface ITvDiagnosticInformationManagerCallback {
     * Called when user denies consent to sharing the bugreport or bugreport
     * generation results in failure.
     *
-    * @param error Information regarding the error
+    * @param bugreportErrorCode One of the BUGREPORT error codes listed in IDumpstateListener.aidl.
     */
-    oneway void onBugreportError(String error);
+    oneway void onBugreportError(int bugreportErrorCode);
 }

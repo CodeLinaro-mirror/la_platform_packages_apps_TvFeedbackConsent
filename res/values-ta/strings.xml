@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  ~ Copyright (C) 2023 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+   -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="feedback_system_logs_title_text" msgid="5484795328789956921">"சிஸ்டம் பதிவுகளைச் சேர்த்தல்"</string>
+    <string name="feedback_system_logs_legal_text" msgid="2326434265950346947">"நீங்கள் சிஸ்டம் பதிவுகளைப் பகிர்ந்தால், பயனர்பெயர்கள், இருப்பிடம், சாதன ஐடிகள் மற்றும் நெட்வொர்க் விவரங்களை Googleளுக்கு அனுப்ப வேண்டியிருக்கும்."</string>
+    <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"பிழை அறிக்கையைச் சேர்த்தல்"</string>
+    <string name="feedback_bugreport_legal_text" msgid="1196060397398091641">"உங்கள் சாதனம் குறித்த/ஆப்ஸால் பதிவுசெய்யப்பட்ட தனிப்பட்ட தகவல்கள் இருக்கும். எனவே, பிழை அறிக்கைகளை உங்கள் நம்பிக்கைக்குரிய நபர்களுடனும் ஆப்ஸுடனும் மட்டுமே பகிருங்கள்."</string>
+    <string name="next" msgid="3308587969183798652">"அடுத்து"</string>
+    <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"சிஸ்டம் பதிவுகளைக் காட்டு"</string>
+    <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"சிஸ்டம் பதிவுகள்"</string>
+    <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"உங்கள் கருத்திற்குப் பதிலளிக்க எங்களுக்குத் தேவைப்படும் தகவல்கள் இந்தப் பதிவுகளில் இருக்கும்."</string>
+</resources>
