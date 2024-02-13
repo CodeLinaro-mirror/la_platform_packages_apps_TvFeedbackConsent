@@ -43,7 +43,6 @@ android_library {
     resource_dirs: [
         "res",
     ],
-    use_resource_processor: true,
     static_libs: [
         "androidx.leanback_leanback-preference",
         "androidx.leanback_leanback",
@@ -55,7 +54,6 @@ android_library {
 android_app {
     name: "TvFeedbackConsent",
     resource_dirs: [],
-    use_resource_processor: true,
     static_libs: [
         "TvFeedbackConsent-core",
     ],
