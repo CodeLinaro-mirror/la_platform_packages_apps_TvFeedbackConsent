@@ -100,4 +100,11 @@
     </item>
   </style>
 
+  <style name="ViewLogsDialogTheme" parent="@android:style/Theme.DeviceDefault.Dialog.Alert" >
+    <item name="android:windowContentOverlay">@null</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowIsFloating">true</item>
+    <item name="android:backgroundDimEnabled">true</item>
+  </style>
+
 </resources>
