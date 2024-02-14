@@ -25,8 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Visualizza i log di sistema"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Log di sistema"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Questi log contengono le informazioni di cui avremo bisogno per dare seguito al tuo feedback."</string>
-    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
-    <skip />
-    <!-- no translation found for loading (1709842456101615353) -->
-    <skip />
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Premi il pulsante Indietro per tornare indietro."</string>
+    <string name="loading" msgid="1709842456101615353">"Caricamento in corso…"</string>
 </resources>
