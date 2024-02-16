@@ -25,8 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"సిస్టమ్ లాగ్‌లను చూడండి"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"సిస్టమ్ లాగ్‌లు"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"మీ ఫీడ్‌బ్యాక్‌కు అనుగుణంగా చర్యలు తీసుకోవడానికి మాకు కావలసిన సమాచారం ఈ లాగ్‌లలో ఉంటుంది."</string>
-    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
-    <skip />
-    <!-- no translation found for loading (1709842456101615353) -->
-    <skip />
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"వెనుకకు వెళ్లడానికి \'వెనుకకు\' బటన్‌ను నొక్కండి."</string>
+    <string name="loading" msgid="1709842456101615353">"లోడ్ అవుతోంది"</string>
 </resources>

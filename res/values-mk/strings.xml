@@ -25,8 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Прикажи ја системската евиденција"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Системска евиденција"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Евиденцијава содржи детали што ќе ни бидат потребни за да може да ги разгледаме вашите повратни информации."</string>
-    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
-    <skip />
-    <!-- no translation found for loading (1709842456101615353) -->
-    <skip />
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Притиснете го копчето НАЗАД за да се вратите."</string>
+    <string name="loading" msgid="1709842456101615353">"Се вчитува"</string>
 </resources>
