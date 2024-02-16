@@ -16,7 +16,7 @@
 
 package com.android.tv.feedbackconsent;
 
-import android.os.ParcelFileDescriptor;
+import android.net.Uri;
 import com.android.tv.feedbackconsent.ITvDiagnosticInformationManagerCallback;
 
 /**
@@ -36,7 +36,7 @@ interface ITvDiagnosticInformationManager {
     * <p> System logs will be generated in the background and the user will be given the
     * option to view the logs.
     * If the user consents to sharing system logs, the logs will be copied over to the
-    * respective ParcelFileDescriptor provided by the calling application and
+    * Uri provided by the calling application and
     * {@link ITvDiagnosticInformationManagerCallback#onSystemLogsFinished} will be executed.
     * If log generation results in a failure or the user denies consent to sharing the system logs,
     * {@link ITvDiagnosticInformationManagerCallback#onSystemLogsError} will be called
@@ -45,22 +45,24 @@ interface ITvDiagnosticInformationManager {
     * <p>If the user consents to sharing the bugreport, {@link BugreportManager#startBugreport}
     * will be called to generate a bugreport in the background.
     * On successful bugreport generation, BugreportManager will automatically copy the
-    * bugreport to the respective ParcelFileDescriptor provided by the calling application and
+    * bugreport to the Uri provided by the calling application and
     * {@link ITvDiagnosticInformationManagerCallback#onBugreportFinished} will be executed.
     * If bugreport generation results in a failure or the user denies consent to sharing the bugreport,
     * {@link ITvDiagnosticInformationManagerCallback#onBugreportError} will be called
     * along with information related to the error.
     *
-    * bugreportFd and systemLogsFd are nullable parameters and are independent of each other.
+    * bugreportUri and systemLogsUri are nullable parameters and are independent of each other.
     * However, passing both these parameters as null implies no information has been requested, and
     * result in an error.
     *
-    * @param bugreportFd the optional file to which the zipped bugreport should be written
-    * @param SystemLogsFd the optional file to which the system logs should be written
+    * @param bugreportUri the optional identifier for the file to which the zipped bugreport
+    * should be written
+    * @param SystemLogsUri the optional identifier for the file to which the system logs
+    * should be written
     * @param listener callback for updates;
     */
     void getDiagnosticInformation(
-        in ParcelFileDescriptor bugreportFd,
-        in ParcelFileDescriptor systemLogsFd,
+        in Uri bugreportUri,
+        in Uri systemLogsUri,
         in ITvDiagnosticInformationManagerCallback tvDiagnosticInformationManagerCallback);
 }
