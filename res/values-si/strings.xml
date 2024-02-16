@@ -25,8 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"පද්ධති ලොග බලන්න"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"පද්ධති ලොග්"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"ඔබේ ප්‍රතිපෝෂණය පිළිබඳව කටයුතු කිරීමට අපට අවශ්‍ය තොරතුරු මෙම ලොගවල අඩංගු වේ."</string>
-    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
-    <skip />
-    <!-- no translation found for loading (1709842456101615353) -->
-    <skip />
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"ආපසු යාමට ආපසු බොත්තම ඔබන්න."</string>
+    <string name="loading" msgid="1709842456101615353">"පූරණය වේ"</string>
 </resources>
