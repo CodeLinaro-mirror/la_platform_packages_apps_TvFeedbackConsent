@@ -25,8 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"ເບິ່ງບັນທຶກຂອງລະບົບ"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"ບັນທຶກຂອງລະບົບ"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"ບັນທຶກເຫຼົ່ານີ້ມີຂໍ້ມູນທີ່ຈຳເປັນສຳລັບພວກເຮົາເພື່ອໃຫ້ສາມາດຈັດການກັບບັນຫາທີ່ທ່ານສົ່ງຄຳຕິຊົມເຂົ້າມາ."</string>
-    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
-    <skip />
-    <!-- no translation found for loading (1709842456101615353) -->
-    <skip />
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"ກົດປຸ່ມ BACK ເພື່ອກັບຄືນ."</string>
+    <string name="loading" msgid="1709842456101615353">"ກຳລັງໂຫຼດ"</string>
 </resources>
