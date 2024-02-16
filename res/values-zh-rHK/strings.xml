@@ -25,8 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"查看系統記錄"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"系統記錄"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"我們需要這些記錄所包含的資料，才能根據你的意見作出改善。"</string>
-    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
-    <skip />
-    <!-- no translation found for loading (1709842456101615353) -->
-    <skip />
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"按一下「返回」按鈕以返回。"</string>
+    <string name="loading" msgid="1709842456101615353">"正在載入"</string>
 </resources>
