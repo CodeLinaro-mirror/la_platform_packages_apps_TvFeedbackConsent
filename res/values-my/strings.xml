@@ -25,8 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"စနစ်မှတ်တမ်းများ ကြည့်ရန်"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"စနစ်မှတ်တမ်းများ"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"ဤမှတ်တမ်းများတွင် သင့်အကြံပြုချက်ကို ကျွန်ုပ်တို့တုံ့ပြန်နိုင်ရန် လိုအပ်သော အချက်အလက်များ ပါဝင်သည်။"</string>
-    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
-    <skip />
-    <!-- no translation found for loading (1709842456101615353) -->
-    <skip />
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"ပြန်သွားရန် ‘နောက်သို့’ ခလုတ်နှိပ်ပါ။"</string>
+    <string name="loading" msgid="1709842456101615353">"ဖွင့်နေသည်"</string>
 </resources>
