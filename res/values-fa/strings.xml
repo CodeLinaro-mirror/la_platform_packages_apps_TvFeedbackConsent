@@ -25,4 +25,8 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"مشاهده گزارش‌های سیستم"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"گزارش‌های سیستم"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"این گزارش‌ها حاوی اطلاعاتی است که برای بررسی بازخورد شما به آن‌ها نیاز داریم."</string>
+    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
+    <skip />
+    <!-- no translation found for loading (1709842456101615353) -->
+    <skip />
 </resources>
