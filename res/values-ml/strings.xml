@@ -25,4 +25,8 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"സിസ്റ്റം ലോഗുകൾ കാണുക"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"സിസ്റ്റം ലോഗുകൾ"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"നിങ്ങളുടെ ഫീഡ്ബാക്കിലെ പ്രശ്‌നം പരിഹരിക്കുന്നതിന് ഞങ്ങൾക്ക് ആവശ്യമായ വിവരങ്ങൾ ഈ ലോഗുകളിൽ അടങ്ങിയിരിക്കുന്നു."</string>
+    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
+    <skip />
+    <!-- no translation found for loading (1709842456101615353) -->
+    <skip />
 </resources>

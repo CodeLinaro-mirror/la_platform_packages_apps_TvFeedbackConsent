@@ -25,4 +25,8 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"சிஸ்டம் பதிவுகளைக் காட்டு"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"சிஸ்டம் பதிவுகள்"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"உங்கள் கருத்திற்குப் பதிலளிக்க எங்களுக்குத் தேவைப்படும் தகவல்கள் இந்தப் பதிவுகளில் இருக்கும்."</string>
+    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
+    <skip />
+    <!-- no translation found for loading (1709842456101615353) -->
+    <skip />
 </resources>
