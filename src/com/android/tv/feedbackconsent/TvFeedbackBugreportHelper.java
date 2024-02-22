@@ -16,6 +16,8 @@
 
 package com.android.tv.feedbackconsent;
 
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
+
 import android.content.Context;
 import android.os.BugreportManager;
 import android.os.BugreportParams;
@@ -24,17 +26,35 @@ import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.os.RemoteException;
 import android.os.BugreportManager.BugreportCallback;
+import android.net.Uri;
 import android.util.Log;
 
-import java.util.concurrent.Executor;
+import androidx.annotation.Nullable;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 final class TvFeedbackBugreportHelper {
 
     private static final String TAG = TvFeedbackBugreportHelper.class.getSimpleName();
 
-    static void startBugreport(boolean bugreportConsented, Context packageContext,
-        ITvDiagnosticInformationManagerCallback callback, ParcelFileDescriptor bugreportFd) {
-        BugreportCallbackImpl bugreportCallback = new BugreportCallbackImpl(callback);
+    public static final String BUGREPORT_FILENAME = "bugreport.zip";
+    private File mBugreportFile;
+    private final File cacheDir;
+    private final Context mContext;
+
+    TvFeedbackBugreportHelper(Context context) {
+        mContext = context;
+        cacheDir = mContext.getCacheDir();
+    }
+
+    void startBugreport(boolean bugreportConsented,
+                        ITvDiagnosticInformationManagerCallback callback, Uri bugreportUri) {
+        BugreportCallbackImpl bugreportCallback = new BugreportCallbackImpl(callback, bugreportUri);
 
         if (!bugreportConsented) {
             Log.d(TAG, "User denied consent to share bugreport");
@@ -43,37 +63,55 @@ final class TvFeedbackBugreportHelper {
             return;
         }
 
-        BugreportManager bugreportManager =
-            packageContext.getSystemService(BugreportManager.class);
+        BugreportManager bugreportManager = mContext.getSystemService(BugreportManager.class);
         if (bugreportManager == null) {
-            Log.d(TAG, "BugreportManager is not available");
+            Log.e(TAG, "BugreportManager is not available");
             bugreportCallback.onError(
                 BugreportCallback.BUGREPORT_ERROR_RUNTIME);
             return;
         }
 
-        final Executor executor = runnable -> {
-            new Handler(Looper.getMainLooper()).post(runnable);
-        };
+        ParcelFileDescriptor bugreportFd = createBugreportFile();
+        if (bugreportFd == null) {
+            Log.e(TAG, "Bugreport file descriptor could not be created.");
+            bugreportCallback.onError(
+                BugreportCallback.BUGREPORT_ERROR_RUNTIME);
+            return;
+        }
 
         bugreportManager.startBugreport(bugreportFd,
             /* screenshotFd= */ null,
             new BugreportParams(BugreportParams.BUGREPORT_MODE_FULL),
-            executor,
+            runnable -> new Handler(Looper.getMainLooper()).post(runnable),
             bugreportCallback);
-        Log.d(TAG, "Bugreport started successfully");
     }
 
-    static final class BugreportCallbackImpl extends BugreportCallback {
-        private final ITvDiagnosticInformationManagerCallback mCallback;
+    @Nullable
+    private ParcelFileDescriptor createBugreportFile() {
+        try {
+            mBugreportFile = File.createTempFile(BUGREPORT_FILENAME, null, cacheDir);
+            return ParcelFileDescriptor.open(
+                mBugreportFile,
+                ParcelFileDescriptor.MODE_WRITE_ONLY | ParcelFileDescriptor.MODE_APPEND);
+        } catch (IOException e) {
+            Log.e(TAG, "Error creating file " + BUGREPORT_FILENAME, e);
+        }
+        return null;
+    }
 
-        BugreportCallbackImpl(ITvDiagnosticInformationManagerCallback callback) {
+    private final class BugreportCallbackImpl extends BugreportCallback {
+        private final ITvDiagnosticInformationManagerCallback mCallback;
+        private final Uri mBugreportUri;
+
+        BugreportCallbackImpl(ITvDiagnosticInformationManagerCallback callback, Uri bugreportUri) {
             mCallback = callback;
+            mBugreportUri = bugreportUri;
         }
 
         @Override
         public void onError(@BugreportErrorCode int errorCode) {
-            Log.d(TAG, "Error generating bugreport: " + errorCode);
+            Log.e(TAG, "Error generating bugreport: " + errorCode);
+            mBugreportFile.delete();
             try {
                 mCallback.onBugreportError(errorCode);
             } catch (RemoteException ex) {
@@ -83,12 +121,34 @@ final class TvFeedbackBugreportHelper {
 
         @Override
         public void onFinished() {
-            Log.d(TAG, "Bugreport generated successfully");
+            int bugreportResultCode = copyBugreportToUri(mBugreportUri);
+            mBugreportFile.delete();
             try {
-                mCallback.onBugreportFinished();
-            } catch (RemoteException ex) {
-                throw new RuntimeException(ex);
+                if (bugreportResultCode == RESULT_CODE_OK) {
+                    mCallback.onBugreportFinished();
+                    Log.d(TAG, "Bugreport generated and returned successfully.");
+                } else {
+                    mCallback.onBugreportError(bugreportResultCode);
+                }
+
+            } catch (RemoteException e) {
+                throw new RuntimeException(e);
             }
+        }
+
+        private int copyBugreportToUri(Uri bugreportUri) {
+            try (OutputStream out = mContext.getContentResolver()
+                .openOutputStream(bugreportUri, "w")) {
+                Files.copy(Path.of(mBugreportFile.getPath()), out);
+            } catch (FileNotFoundException e) {
+                Log.e(TAG, "Uri file not found", e);
+                return BugreportCallback.BUGREPORT_ERROR_INVALID_INPUT;
+            } catch (IOException e) {
+                Log.e(TAG, "Error copying bugreport", e);
+                return BugreportCallback.BUGREPORT_ERROR_RUNTIME;
+            }
+
+            return RESULT_CODE_OK;
         }
     }
 }
