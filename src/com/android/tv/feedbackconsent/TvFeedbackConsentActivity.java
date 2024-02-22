@@ -31,15 +31,22 @@ import android.app.Activity;
 import android.content.Intent;
 import android.view.View;
 import android.widget.Switch;
+import android.widget.TextView;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 public class TvFeedbackConsentActivity extends Activity implements
         TvFeedbackConsentDataCollector.TvFeedbackConsentDataCollectorCallback {
 
     private static final String TAG = TvFeedbackConsentActivity.class.getSimpleName();
+
+    private static final String DATE_PATTERN = "MM/dd/yyyy, hh:mm a";
     private static ResultReceiver resultReceiver;
     private boolean systemLogRequested;
     private boolean bugreportRequested;
@@ -90,9 +97,17 @@ public class TvFeedbackConsentActivity extends Activity implements
         if (bugreportRequested) {
             View bugreportRow = requireViewById(R.id.bugreport_row);
             bugreportRow.setVisibility(View.VISIBLE);
+
+            String dateTime = LocalDateTime.now(ZoneId.systemDefault()).format(
+                DateTimeFormatter.ofPattern(DATE_PATTERN, Locale.US));
+            String formattedBugreportLegalText = getString(
+                R.string.feedback_bugreport_legal_display_text, dateTime);
+            TextView bugreportLegalTextView = requireViewById(R.id.bugreport_legal_text);
+            bugreportLegalTextView.setText(formattedBugreportLegalText);
+
             View bugreportSwitch = requireViewById(R.id.bugreport_switch);
             bugreportSwitch.setOnFocusChangeListener(
-                    (v, focused) -> bugreportRow.setSelected(focused));
+                (v, focused) -> bugreportRow.setSelected(focused));
         }
     }
 
