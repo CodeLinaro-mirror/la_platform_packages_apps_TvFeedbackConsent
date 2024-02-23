@@ -25,8 +25,6 @@
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"الاطّلاع على سجلات النظام"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"سجلات النظام"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"تحتوي هذه السجلات على المعلومات التي سنحتاج إليها لنتمكن من معالجة ملاحظاتك."</string>
-    <!-- no translation found for annotated_back_indicator_string (3197935392074998004) -->
-    <skip />
-    <!-- no translation found for loading (1709842456101615353) -->
-    <skip />
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"اضغط على الزرّ BACK  (رجوع) للعودة إلى الشاشة السابقة."</string>
+    <string name="loading" msgid="1709842456101615353">"جارٍ التحميل"</string>
 </resources>

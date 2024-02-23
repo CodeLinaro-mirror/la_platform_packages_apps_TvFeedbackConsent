@@ -33,8 +33,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.ResultReceiver;
 import android.os.IBinder;
-import android.os.ParcelFileDescriptor;
 import android.os.RemoteException;
+import android.net.Uri;
 import android.util.Log;
 import android.annotation.RequiresPermission;
 import android.annotation.NonNull;
@@ -42,10 +42,12 @@ import android.annotation.Nullable;
 
 import androidx.core.util.Preconditions;
 
-import java.io.File;
-import java.io.FileDescriptor;
-import java.io.FileWriter;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public final class TvFeedbackConsentService extends Service {
@@ -67,30 +69,30 @@ public final class TvFeedbackConsentService extends Service {
         private boolean mBugreportRequested;
         private boolean mSystemLogsConsented;
         private ITvDiagnosticInformationManagerCallback mTvFeedbackConsentCallback;
-        private FileDescriptor mSystemLogsFd;
-        private ParcelFileDescriptor mBugreportFd;
+        private Uri mSystemLogsUri;
+        private Uri mBugreportUri;
 
         @RequiresPermission(allOf = {Manifest.permission.DUMP, Manifest.permission.READ_LOGS})
         @Override
         public void getDiagnosticInformation(
-            @Nullable ParcelFileDescriptor bugreportFd,
-            @Nullable ParcelFileDescriptor systemLogsFd,
+            @Nullable Uri bugreportUri,
+            @Nullable Uri systemLogsUri,
             @NonNull ITvDiagnosticInformationManagerCallback tvFeedbackConsentCallback) {
             Preconditions.checkNotNull(tvFeedbackConsentCallback);
             mTvFeedbackConsentCallback = tvFeedbackConsentCallback;
             mBugreportRequested = false;
             mSystemLogsRequested = false;
-            if (bugreportFd != null) {
+            if (bugreportUri != null) {
                 mBugreportRequested = true;
-                mBugreportFd = bugreportFd;
+                mBugreportUri = bugreportUri;
             }
-            if (systemLogsFd != null) {
+            if (systemLogsUri != null) {
                 mSystemLogsRequested = true;
-                mSystemLogsFd = systemLogsFd.getFileDescriptor();
+                mSystemLogsUri = systemLogsUri;
             }
             Preconditions.checkArgument(mBugreportRequested || mSystemLogsRequested,
                 "No Diagnostic information requested: " +
-                    "Both bugreportFd and systemLogsFd cannot be null");
+                    "Both bugreportUri and systemLogsUri cannot be null");
 
             ResultReceiver resultReceiver = createResultReceiver();
             displayConsentScreen(resultReceiver);
@@ -107,11 +109,14 @@ public final class TvFeedbackConsentService extends Service {
                     }
 
                     if (mBugreportRequested) {
-                        TvFeedbackBugreportHelper.startBugreport(
+                        TvFeedbackBugreportHelper bugreportHelper =
+                            new TvFeedbackBugreportHelper(
+                                /* context= */ TvFeedbackConsentService.this);
+                        bugreportHelper.startBugreport(
                             resultData.getBoolean(BUGREPORT_CONSENT, false),
-                            TvFeedbackConsentService.this,
                             mTvFeedbackConsentCallback,
-                            mBugreportFd);
+                            mBugreportUri);
+
                     }
                     if (mSystemLogsRequested) {
                         mSystemLogsConsented = resultData.getBoolean(SYSTEM_LOGS_CONSENT,
@@ -127,10 +132,7 @@ public final class TvFeedbackConsentService extends Service {
 
         private void processSystemLogs(List<String> systemLogs) {
             int systemLogsResultCode;
-            if (mSystemLogsFd == null || !mSystemLogsFd.valid()) {
-                systemLogsResultCode = mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_INVALID_INPUT;
-                Log.d(TAG, "Invalid system logs file descriptor");
-            } else if (!mSystemLogsConsented) {
+            if (!mSystemLogsConsented) {
                 systemLogsResultCode =
                     mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_USER_CONSENT_DENIED;
                 Log.d(TAG, "User denied consent to share system logs");
@@ -138,7 +140,7 @@ public final class TvFeedbackConsentService extends Service {
                 systemLogsResultCode = mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_RUNTIME;
                 Log.d(TAG, "Error generating system logs");
             } else {
-                systemLogsResultCode = copySystemLogsToFd(systemLogs);
+                systemLogsResultCode = copySystemLogsToUri(systemLogs);
             }
 
             try {
@@ -154,18 +156,19 @@ public final class TvFeedbackConsentService extends Service {
             }
         }
 
-        private int copySystemLogsToFd(List<String> systemLogs) {
-            try {
-                File systemLogsFile = ParcelFileDescriptor.getFile(mSystemLogsFd);
-                if (!systemLogsFile.canWrite()) {
-                    return mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_INVALID_INPUT;
-                }
-                FileWriter writer = new FileWriter(systemLogsFile);
+        private int copySystemLogsToUri(List<String> systemLogs) {
+            try (
+                FileOutputStream out = (FileOutputStream) TvFeedbackConsentService.this
+                    .getContentResolver().openOutputStream(mSystemLogsUri, "w");
+                Writer writer = new OutputStreamWriter(out, StandardCharsets.UTF_8)) {
                 for (String str : systemLogs) {
-                    writer.write(str + System.lineSeparator());
+                    writer.write(str);
+                    writer.write(System.lineSeparator());
                 }
-                writer.close();
                 return RESULT_CODE_OK;
+            } catch (FileNotFoundException e) {
+                Log.e(TAG, "Uri file not found", e);
+                return mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_INVALID_INPUT;
             } catch (IOException e) {
                 Log.e(TAG, "Error copying system logs", e);
                 return mTvFeedbackConsentCallback.SYSTEM_LOGS_ERROR_WRITE_FAILED;

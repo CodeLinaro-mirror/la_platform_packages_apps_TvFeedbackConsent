@@ -28,7 +28,7 @@ interface ITvDiagnosticInformationManagerCallback {
     /**
     * Called when system logs are generated successfully,
     * user consents to sharing system logs, and the logs are available in the
-    * respective ParcelFileDescriptor provided by the calling application.
+    * respective URI provided by the calling application.
     */
     oneway void onSystemLogsFinished();
 
@@ -65,7 +65,7 @@ interface ITvDiagnosticInformationManagerCallback {
     /**
     * Called when user consents to sharing bugreport,
     * bugreport is generated successfully and is available in the
-    * respective ParcelFileDescriptor provided by the calling application.
+    * respective URI provided by the calling application.
     */
     oneway void onBugreportFinished();
 
