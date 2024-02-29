@@ -17,10 +17,13 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="feedback_system_logs_title_text" msgid="5484795328789956921">"Includi log di sistema"</string>
-    <string name="feedback_system_logs_legal_text" msgid="2326434265950346947">"Se condividi i log di sistema, potresti inviare dettagli di Google come nomi utente, località, ID dispositivo e informazioni di rete. Google utilizza queste informazioni per risolvere i problemi tecnici e migliorare i servizi."</string>
+    <!-- no translation found for feedback_system_logs_title_text (8162964763101361628) -->
+    <skip />
+    <!-- no translation found for feedback_system_logs_legal_text (4770068793128503597) -->
+    <skip />
     <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"Includi segnalazione di bug"</string>
-    <string name="feedback_bugreport_legal_text" msgid="1196060397398091641">"Include informazioni personali relative al tuo dispositivo o informazioni personali registrate dalle app, pertanto condividi le segnalazioni di bug soltanto con persone e app che ritieni attendibili."</string>
+    <!-- no translation found for feedback_bugreport_legal_display_text (4486929548753044585) -->
+    <skip />
     <string name="next" msgid="3308587969183798652">"Avanti"</string>
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Visualizza i log di sistema"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Log di sistema"</string>
