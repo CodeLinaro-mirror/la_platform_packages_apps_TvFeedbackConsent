@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  ~ Copyright (C) 2023 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+   -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="feedback_system_logs_title_text" msgid="5484795328789956921">"Inkluder systemlogger"</string>
+    <string name="feedback_system_logs_legal_text" msgid="2326434265950346947">"Hvis du deler systemlogger, kan du sende Google informasjon, for eksempel brukernavn, posisjon, enhets-ID-er og nettverksinformasjon. Google bruker dette til å løse tekniske problemer og forbedre tjenester."</string>
+    <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"Inkluder feilrapport"</string>
+    <string name="feedback_bugreport_legal_text" msgid="1196060397398091641">"Feilrapporter inkluderer personopplysninger om enheten din eller som er logget av apper. Du bør bare dele feilrapporter med personer og apper du stoler på."</string>
+    <string name="next" msgid="3308587969183798652">"Neste"</string>
+    <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Se systemloggene"</string>
+    <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Systemlogger"</string>
+    <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Disse loggene inneholder informasjon vi trenger for å behandle tilbakemeldingen din."</string>
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Trykk på tilbakeknappen for å gå tilbake."</string>
+    <string name="loading" msgid="1709842456101615353">"Laster inn"</string>
+</resources>

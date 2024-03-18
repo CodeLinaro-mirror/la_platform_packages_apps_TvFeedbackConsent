@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  ~ Copyright (C) 2023 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+   -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="feedback_system_logs_title_text" msgid="5484795328789956921">"گزارش‌های سیستم اضافه شود"</string>
+    <string name="feedback_system_logs_legal_text" msgid="2326434265950346947">"اگر گزارش‌های سیستم را هم‌رسانی کنید، ممکن است جزئیات Google ازقبیل نام کاربری، مکان، شناسه‌های دستگاه، و اطلاعات شبکه را ارسال کنید. Google می‌تواند از این گزارش‌ها برای برطرف کردن مشکلات فنی و بهبود سرویس‌ها استفاده کند."</string>
+    <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"گزارش اشکال اضافه شود"</string>
+    <string name="feedback_bugreport_legal_text" msgid="1196060397398091641">"حاوی اطلاعات شخصی درباره دستگاهتان یا داده‌های ثبت‌شده توسط برنامه‌ها هستند، گزارش‌های اشکال را فقط با افراد و برنامه‌های مورداعتمادتان هم‌رسانی کنید."</string>
+    <string name="next" msgid="3308587969183798652">"بعدی"</string>
+    <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"مشاهده گزارش‌های سیستم"</string>
+    <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"گزارش‌های سیستم"</string>
+    <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"این گزارش‌ها حاوی اطلاعاتی است که برای بررسی بازخورد شما به آن‌ها نیاز داریم."</string>
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"برای برگشتن، دکمه «برگشتن» را فشار دهید."</string>
+    <string name="loading" msgid="1709842456101615353">"درحال بار کردن"</string>
+</resources>

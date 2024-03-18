@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  ~ Copyright (C) 2023 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+   -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="feedback_system_logs_title_text" msgid="5484795328789956921">"Додај евиденције система"</string>
+    <string name="feedback_system_logs_legal_text" msgid="2326434265950346947">"Ако делите евиденције система, Google-у можете да шаљете детаље као што су корисничка имена, локација, ИД-ови уређаја и информације о мрежи. Google користи ове информације за решавање техничких проблема и побољшавање услуга."</string>
+    <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"Уврсти извештај о грешци"</string>
+    <string name="feedback_bugreport_legal_text" msgid="1196060397398091641">"Обухвата личне податке о уређају или податке које су евидентирале апликације. Извештаје о грешкама делите само са људима и апликацијама у које имате поверења"</string>
+    <string name="next" msgid="3308587969183798652">"Даље"</string>
+    <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Прикажи евиденције система"</string>
+    <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Евиденције система"</string>
+    <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Ове евиденције садрже информације које су нам потребне за решавање проблема наведеног у повратним информацијама."</string>
+    <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Притисните дугме НАЗАД да бисте се вратили."</string>
+    <string name="loading" msgid="1709842456101615353">"Учитава се"</string>
+</resources>
