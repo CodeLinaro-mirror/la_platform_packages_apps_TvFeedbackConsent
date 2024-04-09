@@ -82,7 +82,9 @@
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:checked="true"
-          android:focusable="true" />
+          android:focusable="true"
+          android:nextFocusRight="@id/send_feedback_button"
+          android:nextFocusDown="@id/bugreport_switch" />
       <!-- End: System Logs toggle -->
 
     </LinearLayout>
@@ -125,7 +127,9 @@
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:checked="false"
-          android:focusable="true" />
+          android:focusable="true"
+          android:nextFocusRight="@id/send_feedback_button"
+          android:nextFocusUp="@id/system_logs_switch" />
       <!-- End: Bugreport toggle -->
 
     </LinearLayout>
@@ -146,9 +150,15 @@
       android:orientation="vertical">
 
     <Button
-        android:id="@+id/next_button"
+        android:id="@+id/send_feedback_button"
         style="@style/FeedbackConsentActionButton"
-        android:text="@string/next" />
+        android:text="@string/send_feedback" />
+
+    <Button
+        android:id="@+id/cancel_feedback_button"
+        android:layout_marginTop="19dp"
+        style="@style/FeedbackConsentActionButton"
+        android:text="@string/cancel_feedback" />
 
     <Button
         android:id="@+id/view_logs_button"

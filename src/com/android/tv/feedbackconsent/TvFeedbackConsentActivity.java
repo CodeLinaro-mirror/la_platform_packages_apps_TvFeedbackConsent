@@ -18,6 +18,7 @@ package com.android.tv.feedbackconsent;
 
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_CONSENT;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.CANCEL_REQUEST;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_CONSENT;
@@ -32,6 +33,7 @@ import android.content.Intent;
 import android.view.View;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -52,6 +54,7 @@ public class TvFeedbackConsentActivity extends Activity implements
     private boolean bugreportRequested;
     private boolean sendLogs;
     private boolean sendBugreport;
+    private boolean cancelRequest;
 
     private static final List<String> systemLogsLoadingText = Collections.singletonList(
             "Loading, please wait.....");
@@ -78,12 +81,18 @@ public class TvFeedbackConsentActivity extends Activity implements
         super.onResume();
         Intent intent = getIntent();
         resultReceiver = intent.getParcelableExtra(CONSENT_RECEIVER, ResultReceiver.class);
+        tvFeedbackDataCollector = new TvFeedbackConsentDataCollector(this);
+        tvFeedbackDataCollector.collectSystemLogs(/* numLines= */ 10000);
     }
 
     private void onViewCreated() {
-        View nextButton = requireViewById(R.id.next_button);
-        nextButton.setOnClickListener(this::onNextButtonClicked);
-        nextButton.requestFocus();
+        View sendFeedbackButton = requireViewById(R.id.send_feedback_button);
+        sendFeedbackButton.setOnClickListener(this::onSendFeedbackButtonClicked);
+        sendFeedbackButton.requestFocus();
+
+        View cancelFeedbackButton = requireViewById(R.id.cancel_feedback_button);
+        cancelFeedbackButton.setOnClickListener(this::onCancelFeedbackButtonClicked);
+
 
         if (systemLogRequested) {
             View systemLogsRow = requireViewById(R.id.system_logs_row);
@@ -91,7 +100,7 @@ public class TvFeedbackConsentActivity extends Activity implements
             View systemLogsSwitch = requireViewById(R.id.system_logs_switch);
             systemLogsSwitch.setOnFocusChangeListener(
                     (v, focused) -> systemLogsRow.setSelected(focused));
-            prepareSystemLogs();
+            prepareSystemLogsDialog();
         }
 
         if (bugreportRequested) {
@@ -111,7 +120,7 @@ public class TvFeedbackConsentActivity extends Activity implements
         }
     }
 
-    private void prepareSystemLogs() {
+    private void prepareSystemLogsDialog() {
         viewLogsDialog = new TvFeedbackConsentInformationDialog(
                 TvFeedbackConsentActivity.this,
                 R.style.ViewLogsDialogTheme,
@@ -123,8 +132,6 @@ public class TvFeedbackConsentActivity extends Activity implements
         viewLogsButton.setOnClickListener((v) -> viewLogsDialog.show());
         viewLogsButton.setVisibility(View.VISIBLE);
 
-        tvFeedbackDataCollector = new TvFeedbackConsentDataCollector(this);
-        tvFeedbackDataCollector.collectSystemLogs(/* numLines= */ 10000);
     }
 
     @Override
@@ -136,9 +143,26 @@ public class TvFeedbackConsentActivity extends Activity implements
         viewLogsDialog.updateRecyclerView(systemLogs);
     }
 
-    private void onNextButtonClicked(View view) {
+    private void onSendFeedbackButtonClicked(View view) {
         sendLogs = ((Switch) requireViewById(R.id.system_logs_switch)).isChecked();
         sendBugreport = ((Switch) requireViewById(R.id.bugreport_switch)).isChecked();
+
+        Toast.makeText(view.getContext(),
+                view.getContext().getString(R.string.feedback_submitted_notification),
+                Toast.LENGTH_SHORT)
+            .show();
+        finish();
+    }
+
+    private void onCancelFeedbackButtonClicked(View view) {
+        sendLogs = false;
+        sendBugreport = false;
+        cancelRequest = true;
+
+        Toast.makeText(view.getContext(),
+                view.getContext().getString(R.string.feedback_cancelled_notification),
+                Toast.LENGTH_SHORT)
+            .show();
         finish();
     }
 
@@ -150,6 +174,7 @@ public class TvFeedbackConsentActivity extends Activity implements
         Bundle bundle = new Bundle();
         bundle.putSerializable(SYSTEM_LOGS_CONSENT, sendLogs);
         bundle.putSerializable(BUGREPORT_CONSENT, sendBugreport);
+        bundle.putSerializable(CANCEL_REQUEST, cancelRequest);
         if (systemLogRequested && sendLogs) {
             bundle.putStringArrayList(SYSTEM_LOGS_KEY,
                     new ArrayList<>(tvFeedbackDataCollector.getSystemLogs()));
