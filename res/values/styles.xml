@@ -17,7 +17,7 @@
 <resources>
 
   <style name="FeedbackConsentTheme" parent="@style/Theme.Leanback">
-    <item name="android:backgroundDimEnabled">false</item>
+    <item name="android:colorBackground">@color/feedback_screen_dark_background</item>
     <item name="android:windowContentOverlay">@null</item>
     <item name="android:windowNoTitle">true</item>
   </style>
