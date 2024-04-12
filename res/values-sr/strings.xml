@@ -23,10 +23,13 @@
     <!-- String.format failed for translation -->
     <!-- no translation found for feedback_bugreport_legal_display_text (4486929548753044585) -->
     <skip />
-    <string name="next" msgid="3308587969183798652">"Даље"</string>
+    <string name="send_feedback" msgid="8793655840471494971">"Пошаљи повратне информације"</string>
+    <string name="cancel_feedback" msgid="6474868153025535650">"Откажи"</string>
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Прикажи евиденције система"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Евиденције система"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Ове евиденције садрже информације које су нам потребне за решавање проблема наведеног у повратним информацијама."</string>
     <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Притисните дугме НАЗАД да бисте се вратили."</string>
     <string name="loading" msgid="1709842456101615353">"Учитава се"</string>
+    <string name="feedback_submitted_notification" msgid="2091110739239324334">"Хвала вам на повратним информацијама"</string>
+    <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Слање повратних информација је отказано"</string>
 </resources>
