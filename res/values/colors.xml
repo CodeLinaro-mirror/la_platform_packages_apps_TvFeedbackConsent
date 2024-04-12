@@ -16,6 +16,8 @@
 
 <resources>
 
+  <color name="feedback_screen_dark_background">#ff0e0e0f</color>
+
   <color name="feedback_consent_action_focused">@color/google_screen_black
   </color>
   <color name="feedback_consent_action_unfocused">#F8F9FA</color>

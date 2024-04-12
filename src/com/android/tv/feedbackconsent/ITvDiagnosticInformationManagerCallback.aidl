@@ -76,4 +76,10 @@ interface ITvDiagnosticInformationManagerCallback {
     * @param bugreportErrorCode One of the BUGREPORT error codes listed in IDumpstateListener.aidl.
     */
     oneway void onBugreportError(int bugreportErrorCode);
+
+    /**
+    * Called when user clicks the cancel button on the consent screen.
+    * Cancels retrieval of the requested data.
+    */
+    oneway void onCancelRequest();
 }
