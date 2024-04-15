@@ -21,10 +21,17 @@
     <string name="feedback_system_logs_legal_text" msgid="4770068793128503597">"如果您分享所有系统和应用设备日志，Google 可能会收到用户名、位置信息、设备 ID、网络信息等详情。Google 会使用这些信息修正技术问题和改进服务。如需了解详情，请访问 g.co/android/devicelogs。"</string>
     <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"包含错误报告"</string>
     <string name="feedback_bugreport_legal_display_text" msgid="4486929548753044585">"错误报告（来自：%1$s）包含用户名、位置信息、设备 ID、网络信息等数据，可以帮助 Google 了解和修正问题。"</string>
-    <string name="next" msgid="3308587969183798652">"继续"</string>
+    <!-- no translation found for send_feedback (8793655840471494971) -->
+    <skip />
+    <!-- no translation found for cancel_feedback (6474868153025535650) -->
+    <skip />
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"查看系统日志"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"系统日志"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"我们需要这些日志所包含的信息，才能解决您反馈的问题。"</string>
     <string name="annotated_back_indicator_string" msgid="3197935392074998004">"按“返回”键即可返回。"</string>
     <string name="loading" msgid="1709842456101615353">"正在加载"</string>
+    <!-- no translation found for feedback_submitted_notification (2091110739239324334) -->
+    <skip />
+    <!-- no translation found for feedback_cancelled_notification (3546449996074615061) -->
+    <skip />
 </resources>
