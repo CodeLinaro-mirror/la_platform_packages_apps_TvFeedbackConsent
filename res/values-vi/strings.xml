@@ -21,17 +21,13 @@
     <string name="feedback_system_logs_legal_text" msgid="4770068793128503597">"Khi bạn chia sẻ tất cả nhật ký thiết bị (hệ thống và ứng dụng), các thông tin chi tiết như tên người dùng, thông tin vị trí, mã thiết bị và thông tin về mạng có thể được gửi cho Google. Google sẽ dùng thông tin này để khắc phục các sự cố kỹ thuật và nâng cao dịch vụ. Tìm hiểu thêm tại g.co/android/devicelogs."</string>
     <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"Gửi kèm báo cáo lỗi"</string>
     <string name="feedback_bugreport_legal_display_text" msgid="4486929548753044585">"Báo cáo lỗi (từ %1$s) bao gồm các dữ liệu như tên người dùng, thông tin vị trí, mã thiết bị và thông tin về mạng nhằm mục đích giúp Google hiểu và khắc phục sự cố."</string>
-    <!-- no translation found for send_feedback (8793655840471494971) -->
-    <skip />
-    <!-- no translation found for cancel_feedback (6474868153025535650) -->
-    <skip />
+    <string name="send_feedback" msgid="8793655840471494971">"Gửi ý kiến phản hồi"</string>
+    <string name="cancel_feedback" msgid="6474868153025535650">"Huỷ"</string>
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Xem nhật ký hệ thống"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Nhật ký hệ thống"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Những nhật ký này bao gồm thông tin mà chúng tôi cần để có thể giải quyết vấn đề trong ý kiến phản hồi của bạn."</string>
     <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Nhấn nút QUAY LẠI để quay lại."</string>
     <string name="loading" msgid="1709842456101615353">"Đang tải"</string>
-    <!-- no translation found for feedback_submitted_notification (2091110739239324334) -->
-    <skip />
-    <!-- no translation found for feedback_cancelled_notification (3546449996074615061) -->
-    <skip />
+    <string name="feedback_submitted_notification" msgid="2091110739239324334">"Cảm ơn bạn đã gửi ý kiến phản hồi"</string>
+    <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Đã huỷ ý kiến phản hồi"</string>
 </resources>
