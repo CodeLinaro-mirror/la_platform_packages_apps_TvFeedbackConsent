@@ -21,17 +21,13 @@
     <string name="feedback_system_logs_legal_text" msgid="4770068793128503597">"Hatua ya kujumuisha kumbukumbu zote za kifaa (mfumo na programu), inaweza kutuma kwa Google maelezo kama vile majina ya watumiaji, maelezo ya mahali, vitambulisho vya kifaa na maelezo ya mtandao. Google hutumia maelezo haya kurekebisha matatizo ya kiufundi na kuboresha huduma. Pata maelezo zaidi katika g.co/android/devicelogs."</string>
     <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"Jumuisha ripoti ya hitilafu"</string>
     <string name="feedback_bugreport_legal_display_text" msgid="4486929548753044585">"Ripoti ya hitilafu (kutoka %1$s) hujumuisha data kama vile majina ya watumiaji, maelezo ya mahali, vitambulisho vya kifaa na maelezo ya mtandao ili kusaidia Google ielewe na kurekebisha tatizo husika."</string>
-    <!-- no translation found for send_feedback (8793655840471494971) -->
-    <skip />
-    <!-- no translation found for cancel_feedback (6474868153025535650) -->
-    <skip />
+    <string name="send_feedback" msgid="8793655840471494971">"Tuma Maoni"</string>
+    <string name="cancel_feedback" msgid="6474868153025535650">"Acha"</string>
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Angalia kumbukumbu za mfumo"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Kumbukumbu za Mfumo"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Kumbukumbu hizi zina maelezo ambayo tutayahitaji ili tuweze kushughulikia maoni yako."</string>
     <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Bonyeza kitufe cha NYUMA ili urudi nyuma."</string>
     <string name="loading" msgid="1709842456101615353">"Inapakia"</string>
-    <!-- no translation found for feedback_submitted_notification (2091110739239324334) -->
-    <skip />
-    <!-- no translation found for feedback_cancelled_notification (3546449996074615061) -->
-    <skip />
+    <string name="feedback_submitted_notification" msgid="2091110739239324334">"Asante kwa maoni yako"</string>
+    <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Umeacha kutuma maoni"</string>
 </resources>
