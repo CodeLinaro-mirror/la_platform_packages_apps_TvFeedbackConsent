@@ -27,7 +27,7 @@
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:layout_marginBottom">5dp</item>
-    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:fontFamily">google-sans-text</item>
     <item name="android:lineSpacingExtra">
       @dimen/feedback_consent_line_spacing_extra
     </item>
@@ -61,7 +61,7 @@
       @dimen/feedback_consent_action_button_height
     </item>
     <item name="android:gravity">center_vertical</item>
-    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:fontFamily">google-sans-text-medium</item>
     <item name="android:paddingHorizontal">
       @dimen/feedback_consent_padding_horizontal
     </item>
@@ -81,7 +81,7 @@
       @dimen/feedback_consent_action_button_height
     </item>
     <item name="android:gravity">start|center_vertical</item>
-    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:fontFamily">google-sans-text-medium</item>
     <item name="android:textSize">@dimen/feedback_consent_title_text_size</item>
     <item name="android:paddingHorizontal">
       @dimen/feedback_consent_padding_horizontal
