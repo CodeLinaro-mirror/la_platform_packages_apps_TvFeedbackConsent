@@ -25,8 +25,8 @@
     <!-- Informational text shown explaining what is included in a bug report [CHAR LIMIT=NONE] -->
     <string name="feedback_bugreport_legal_display_text"> The bug report (from %1$s) includes data such as usernames, location, device IDs, and network info in order to help Google understand and fix the issue.</string>
 
-    <!-- Next button text. [CHAR LIMIT=NONE] -->
-    <string name="send_feedback">Send Feedback</string>
+    <!-- Submit feedback button text. [CHAR LIMIT=NONE] -->
+    <string name="submit_feedback">Submit</string>
     <!-- Cancel button text. [CHAR LIMIT=NONE] -->
     <string name="cancel_feedback">Cancel</string>
     <!-- View System Logs button text [CHAR LIMIT=35] -->
