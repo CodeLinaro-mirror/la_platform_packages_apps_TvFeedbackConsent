@@ -21,10 +21,17 @@
     <string name="feedback_system_logs_legal_text" msgid="4770068793128503597">"Al compartir todos los registros de dispositivos del sistema y de las apps, Google puede enviar datos como nombres de usuario, información de red, IDs de dispositivos y ubicaciones. Google utiliza esta información para solucionar problemas técnicos y mejorar sus servicios. Obtén más información en g.co/android/devicelogs."</string>
     <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"Incluir informe de errores"</string>
     <string name="feedback_bugreport_legal_display_text" msgid="4486929548753044585">"El informe de errores (de %1$s) incluye datos como nombres de usuario, información de red, IDs de dispositivos y ubicaciones para ayudar a Google a entender y solucionar el problema."</string>
-    <string name="next" msgid="3308587969183798652">"Siguiente"</string>
+    <!-- no translation found for send_feedback (8793655840471494971) -->
+    <skip />
+    <!-- no translation found for cancel_feedback (6474868153025535650) -->
+    <skip />
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Ver registros del sistema"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Registros del sistema"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"Estos registros contienen información que necesitaremos para poder abordar tus comentarios."</string>
     <string name="annotated_back_indicator_string" msgid="3197935392074998004">"Presiona el botón Atrás para volver."</string>
     <string name="loading" msgid="1709842456101615353">"Cargando"</string>
+    <!-- no translation found for feedback_submitted_notification (2091110739239324334) -->
+    <skip />
+    <!-- no translation found for feedback_cancelled_notification (3546449996074615061) -->
+    <skip />
 </resources>
