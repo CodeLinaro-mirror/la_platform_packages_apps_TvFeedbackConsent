@@ -23,7 +23,7 @@
     <!-- String.format failed for translation -->
     <!-- no translation found for feedback_bugreport_legal_display_text (4486929548753044585) -->
     <skip />
-    <string name="send_feedback" msgid="8793655840471494971">"Пошаљи повратне информације"</string>
+    <string name="submit_feedback" msgid="217532499393989328">"Пошаљи"</string>
     <string name="cancel_feedback" msgid="6474868153025535650">"Откажи"</string>
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"Прикажи евиденције система"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"Евиденције система"</string>
