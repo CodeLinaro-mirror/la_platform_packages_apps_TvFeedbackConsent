@@ -152,7 +152,7 @@
     <Button
         android:id="@+id/send_feedback_button"
         style="@style/FeedbackConsentActionButton"
-        android:text="@string/send_feedback" />
+        android:text="@string/submit_feedback" />
 
     <Button
         android:id="@+id/cancel_feedback_button"
@@ -163,6 +163,8 @@
     <Button
         android:id="@+id/view_logs_button"
         style="@style/FeedbackConsentActionButton"
+        android:layout_height="40dp"
+        android:fontFamily="google-sans-text"
         android:layout_marginTop="19dp"
         android:text="@string/feedback_view_system_logs_button_text"
         android:visibility="gone" />
