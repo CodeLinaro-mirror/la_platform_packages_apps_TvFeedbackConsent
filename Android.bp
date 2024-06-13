@@ -43,10 +43,10 @@ android_library {
     resource_dirs: [
         "res",
     ],
-    use_resource_processor: true,
     static_libs: [
         "androidx.leanback_leanback-preference",
         "androidx.leanback_leanback",
+        "androidx.recyclerview_recyclerview",
     ],
     manifest: "AndroidManifest.xml",
 }
@@ -54,7 +54,6 @@ android_library {
 android_app {
     name: "TvFeedbackConsent",
     resource_dirs: [],
-    use_resource_processor: true,
     static_libs: [
         "TvFeedbackConsent-core",
     ],
@@ -64,9 +63,8 @@ android_app {
     certificate: "platform",
     privileged: true,
     required: [
-      "privapp_permissions_com.android.tv.feedbackconsent",
-      "config-com.android.tv.feedbackconsent",
+        "privapp_permissions_com.android.tv.feedbackconsent",
+        "config-com.android.tv.feedbackconsent",
     ],
 
 }
-

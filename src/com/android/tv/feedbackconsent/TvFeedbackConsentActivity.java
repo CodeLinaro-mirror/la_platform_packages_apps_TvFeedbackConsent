@@ -16,6 +16,14 @@
 
 package com.android.tv.feedbackconsent;
 
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_CONSENT;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_CONSENT;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_KEY;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOGS_REQUESTED;
+
 import android.os.Bundle;
 import android.os.ResultReceiver;
 import android.util.Log;
@@ -23,35 +31,45 @@ import android.app.Activity;
 import android.content.Intent;
 import android.view.View;
 import android.widget.Switch;
+import android.widget.TextView;
 
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_CONSENT;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOG_CONSENT;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.SYSTEM_LOG_REQUESTED;
-import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
 
-public class TvFeedbackConsentActivity extends Activity {
+public class TvFeedbackConsentActivity extends Activity implements
+        TvFeedbackConsentDataCollector.TvFeedbackConsentDataCollectorCallback {
 
     private static final String TAG = TvFeedbackConsentActivity.class.getSimpleName();
-    private static ResultReceiver resultReceiver = null;
-    private boolean systemLogRequested = false;
-    private boolean bugreportRequested = true;
-    private boolean resultSent = false;
+
+    private static final String DATE_PATTERN = "MM/dd/yyyy, hh:mm a";
+    private static ResultReceiver resultReceiver;
+    private boolean systemLogRequested;
+    private boolean bugreportRequested;
+    private boolean sendLogs;
+    private boolean sendBugreport;
+
+    private static final List<String> systemLogsLoadingText = Collections.singletonList(
+            "Loading, please wait.....");
+    TvFeedbackConsentInformationDialog viewLogsDialog;
+    private TvFeedbackConsentDataCollector tvFeedbackDataCollector;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Intent intent = getIntent();
-        systemLogRequested = intent.getBooleanExtra(SYSTEM_LOG_REQUESTED, false);
+        systemLogRequested = intent.getBooleanExtra(SYSTEM_LOGS_REQUESTED, false);
         bugreportRequested = intent.getBooleanExtra(BUGREPORT_REQUESTED, false);
 
         if (!systemLogRequested && !bugreportRequested) {
             Log.e(TAG, "Consent screen requested without requesting any data.");
             this.onStop();
         }
-        View view = getLayoutInflater().inflate(R.layout.tv_feedback_consent, null);
-        setContentView(view);
+        setContentView(R.layout.tv_feedback_consent);
         onViewCreated();
     }
 
@@ -73,35 +91,72 @@ public class TvFeedbackConsentActivity extends Activity {
             View systemLogsSwitch = requireViewById(R.id.system_logs_switch);
             systemLogsSwitch.setOnFocusChangeListener(
                     (v, focused) -> systemLogsRow.setSelected(focused));
+            prepareSystemLogs();
         }
 
         if (bugreportRequested) {
             View bugreportRow = requireViewById(R.id.bugreport_row);
             bugreportRow.setVisibility(View.VISIBLE);
+
+            String dateTime = LocalDateTime.now(ZoneId.systemDefault()).format(
+                DateTimeFormatter.ofPattern(DATE_PATTERN, Locale.US));
+            String formattedBugreportLegalText = getString(
+                R.string.feedback_bugreport_legal_display_text, dateTime);
+            TextView bugreportLegalTextView = requireViewById(R.id.bugreport_legal_text);
+            bugreportLegalTextView.setText(formattedBugreportLegalText);
+
             View bugreportSwitch = requireViewById(R.id.bugreport_switch);
             bugreportSwitch.setOnFocusChangeListener(
-                    (v, focused) -> bugreportRow.setSelected(focused));
+                (v, focused) -> bugreportRow.setSelected(focused));
         }
     }
 
+    private void prepareSystemLogs() {
+        viewLogsDialog = new TvFeedbackConsentInformationDialog(
+                TvFeedbackConsentActivity.this,
+                R.style.ViewLogsDialogTheme,
+                R.layout.view_system_logs_dialog,
+                systemLogsLoadingText);
+        viewLogsDialog.create();
+
+        View viewLogsButton = requireViewById(R.id.view_logs_button);
+        viewLogsButton.setOnClickListener((v) -> viewLogsDialog.show());
+        viewLogsButton.setVisibility(View.VISIBLE);
+
+        tvFeedbackDataCollector = new TvFeedbackConsentDataCollector(this);
+        tvFeedbackDataCollector.collectSystemLogs(/* numLines= */ 10000);
+    }
+
+    @Override
+    public void onSystemLogsReady() {
+        if (!systemLogRequested || tvFeedbackDataCollector == null || viewLogsDialog == null) {
+            return;
+        }
+        List<String> systemLogs = tvFeedbackDataCollector.getSystemLogs();
+        viewLogsDialog.updateRecyclerView(systemLogs);
+    }
+
     private void onNextButtonClicked(View view) {
-        boolean sendLogs = ((Switch) requireViewById(R.id.system_logs_switch)).isChecked();
-        boolean sendBugreport = ((Switch) requireViewById(R.id.bugreport_switch)).isChecked();
-        sendResult(sendLogs, sendBugreport);
+        sendLogs = ((Switch) requireViewById(R.id.system_logs_switch)).isChecked();
+        sendBugreport = ((Switch) requireViewById(R.id.bugreport_switch)).isChecked();
         finish();
     }
 
-    private void sendResult(boolean sendLogs, boolean sendBugreport) {
+    private void sendResult() {
         if (resultReceiver == null) {
             Log.w(TAG, "Activity intent does not contain a result receiver");
             return;
         }
         Bundle bundle = new Bundle();
-        bundle.putSerializable(SYSTEM_LOG_CONSENT, sendLogs);
+        bundle.putSerializable(SYSTEM_LOGS_CONSENT, sendLogs);
         bundle.putSerializable(BUGREPORT_CONSENT, sendBugreport);
+        if (systemLogRequested && sendLogs) {
+            bundle.putStringArrayList(SYSTEM_LOGS_KEY,
+                    new ArrayList<>(tvFeedbackDataCollector.getSystemLogs()));
+        }
+
         try {
             resultReceiver.send(RESULT_CODE_OK, bundle);
-            resultSent = true;
         } catch (Exception e) {
             Log.e(TAG, "Exception in sending result: ", e);
         }
@@ -109,11 +164,7 @@ public class TvFeedbackConsentActivity extends Activity {
 
     @Override
     public void onStop() {
-        // Activity dismissed without clicking on the next button.
-        if (!resultSent) {
-            sendResult(/* sendLogs = */ false, /* sendBugreport = */ false);
-        }
+        sendResult();
         super.onStop();
     }
 }
-
