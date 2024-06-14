@@ -66,5 +66,8 @@ android_app {
         "privapp_permissions_com.android.tv.feedbackconsent",
         "config-com.android.tv.feedbackconsent",
     ],
-
+    optimize: {
+        optimize: true,
+        optimized_shrink_resources: true,
+    },
 }
