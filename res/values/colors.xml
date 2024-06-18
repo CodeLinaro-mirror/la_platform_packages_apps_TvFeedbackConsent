@@ -28,6 +28,7 @@
   <color name="google_transparent">#00000000</color>
   <color name="google_white_10">#1Affffff</color>
   <color name="google_screen_black">#0E0E0F</color>
+  <color name="google_screen_black_40">#660E0E0F</color>
   <color name="google_screen_white">#E8EAED</color>
 
 </resources>
