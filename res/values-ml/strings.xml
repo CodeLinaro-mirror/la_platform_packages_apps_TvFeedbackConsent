@@ -21,10 +21,13 @@
     <string name="feedback_system_logs_legal_text" msgid="4770068793128503597">"എല്ലാ സിസ്റ്റം, ആപ്പ് ഉപകരണ ലോഗുകളും പങ്കിടുന്നത് ഉപയോക്തൃനാമങ്ങൾ, ലൊക്കേഷൻ, ഉപകരണ ഐഡികൾ, നെറ്റ്‌വർക്ക് വിവരങ്ങൾ എന്നിവ പോലുള്ള വിശദാംശങ്ങൾ Google-ന് അയയ്‌ക്കാൻ ഇടയാക്കിയേക്കാം. സാങ്കേതിക പ്രശ്നങ്ങൾ പരിഹരിക്കാനും സേവനങ്ങൾ മെച്ചപ്പെടുത്താനും Google ഈ വിവരം ഉപയോഗിക്കുന്നു. g.co/android/devicelogs എന്നതിൽ കൂടുതലറിയുക."</string>
     <string name="feedback_bugreport_title_text" msgid="8863884817986711122">"ബഗ് റിപ്പോർട്ട് ഉൾപ്പെടുത്തുക"</string>
     <string name="feedback_bugreport_legal_display_text" msgid="4486929548753044585">"ബഗ് റിപ്പോർട്ടിൽ (%1$s എന്നതിൽ നിന്നുള്ളത്), പ്രശ്നം മനസ്സിലാക്കാനും പരിഹരിക്കാനും Google-നെ സഹായിക്കുന്നതിനായി ഉപയോക്തൃനാമങ്ങൾ, ലൊക്കേഷൻ, ഉപകരണ ഐഡികൾ, നെറ്റ്‌വർക്ക് വിവരങ്ങൾ എന്നിവ പോലുള്ള ഡാറ്റ ഉൾപ്പെടുന്നു."</string>
-    <string name="next" msgid="3308587969183798652">"അടുത്തത്"</string>
+    <string name="submit_feedback" msgid="217532499393989328">"സമർപ്പിക്കുക"</string>
+    <string name="cancel_feedback" msgid="6474868153025535650">"റദ്ദാക്കുക"</string>
     <string name="feedback_view_system_logs_button_text" msgid="1889709679017124924">"സിസ്റ്റം ലോഗുകൾ കാണുക"</string>
     <string name="feedback_view_logs_dialog_title" msgid="1937861449450135462">"സിസ്റ്റം ലോഗുകൾ"</string>
     <string name="feedback_view_logs_dialog_body" msgid="2496560711853644250">"നിങ്ങളുടെ ഫീഡ്ബാക്കിലെ പ്രശ്‌നം പരിഹരിക്കുന്നതിന് ഞങ്ങൾക്ക് ആവശ്യമായ വിവരങ്ങൾ ഈ ലോഗുകളിൽ അടങ്ങിയിരിക്കുന്നു."</string>
     <string name="annotated_back_indicator_string" msgid="3197935392074998004">"മടങ്ങാൻ, \"മടങ്ങുക” ബട്ടണിൽ അമർത്തുക."</string>
     <string name="loading" msgid="1709842456101615353">"ലോഡ് ചെയ്യുന്നു"</string>
+    <string name="feedback_submitted_notification" msgid="2091110739239324334">"നിങ്ങളുടെ ഫീഡ്‌ബാക്കിന് നന്ദി"</string>
+    <string name="feedback_cancelled_notification" msgid="3546449996074615061">"ഫീഡ്‌ബാക്ക് റദ്ദാക്കി"</string>
 </resources>
