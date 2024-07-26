@@ -18,6 +18,7 @@ package com.android.tv.feedbackconsent;
 
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_CONSENT;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_TOGGLE_ON_BY_DEFAULT;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.CANCEL_REQUEST;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
@@ -52,6 +53,7 @@ public class TvFeedbackConsentActivity extends Activity implements
     private static ResultReceiver resultReceiver;
     private boolean systemLogRequested;
     private boolean bugreportRequested;
+    private boolean setBugreportSwitchOnByDefault;
     private boolean sendLogs;
     private boolean sendBugreport;
     private boolean cancelRequest;
@@ -67,6 +69,8 @@ public class TvFeedbackConsentActivity extends Activity implements
         Intent intent = getIntent();
         systemLogRequested = intent.getBooleanExtra(SYSTEM_LOGS_REQUESTED, false);
         bugreportRequested = intent.getBooleanExtra(BUGREPORT_REQUESTED, false);
+        setBugreportSwitchOnByDefault =
+            intent.getBooleanExtra(BUGREPORT_TOGGLE_ON_BY_DEFAULT, false);
 
         if (!systemLogRequested && !bugreportRequested) {
             Log.e(TAG, "Consent screen requested without requesting any data.");
@@ -114,7 +118,11 @@ public class TvFeedbackConsentActivity extends Activity implements
             TextView bugreportLegalTextView = requireViewById(R.id.bugreport_legal_text);
             bugreportLegalTextView.setText(formattedBugreportLegalText);
 
-            View bugreportSwitch = requireViewById(R.id.bugreport_switch);
+            Switch bugreportSwitch = requireViewById(R.id.bugreport_switch);
+            bugreportSwitch = requireViewById(R.id.bugreport_switch);
+            if (setBugreportSwitchOnByDefault) {
+                bugreportSwitch.setChecked(true);
+            }
             bugreportSwitch.setOnFocusChangeListener(
                 (v, focused) -> bugreportRow.setSelected(focused));
         }
