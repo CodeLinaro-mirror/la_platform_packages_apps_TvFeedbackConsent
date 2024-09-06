@@ -23,11 +23,11 @@ public final class TvFeedbackConstants {
 
     public static final String BUGREPORT_CONSENT = "BUGREPORT_CONSENT";
     public static final String BUGREPORT_REQUESTED = "BUGREPORT_REQUESTED";
+    public static final String BUGREPORT_TOGGLE_ON_BY_DEFAULT = "BUGREPORT_TOGGLE_ON_BY_DEFAULT";
     public static final String CONSENT_RECEIVER = "CONSENT_RECEIVER";
     public static final String CANCEL_REQUEST = "CANCEL_REQUEST";
     public static final int RESULT_CODE_OK = 0;
     public static final String SYSTEM_LOGS_CONSENT = "SYSTEM_LOGS_CONSENT";
     public static final String SYSTEM_LOGS_KEY = "SYSTEM_LOGS_KEY";
     public static final String SYSTEM_LOGS_REQUESTED = "SYSTEM_LOGS_REQUESTED";
-
 }

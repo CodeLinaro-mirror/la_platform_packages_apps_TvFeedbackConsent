@@ -18,6 +18,7 @@ package com.android.tv.feedbackconsent;
 
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_CONSENT;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_REQUESTED;
+import static com.android.tv.feedbackconsent.TvFeedbackConstants.BUGREPORT_TOGGLE_ON_BY_DEFAULT;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.CANCEL_REQUEST;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.CONSENT_RECEIVER;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
@@ -57,9 +58,12 @@ public final class TvFeedbackConsentService extends Service {
 
     final TvDiagnosticInformationManagerBinder tvDiagnosticInformationBinder =
         new TvDiagnosticInformationManagerBinder();
+    private boolean setBugreportSwitchOnByDefault;
 
     @Override
     public IBinder onBind(Intent intent) {
+        setBugreportSwitchOnByDefault =
+            intent.getBooleanExtra(BUGREPORT_TOGGLE_ON_BY_DEFAULT, false);
         return tvDiagnosticInformationBinder;
     }
 
@@ -191,6 +195,7 @@ public final class TvFeedbackConsentService extends Service {
             consentIntent.putExtra(CONSENT_RECEIVER, resultReceiver);
             consentIntent.putExtra(BUGREPORT_REQUESTED, mBugreportRequested);
             consentIntent.putExtra(SYSTEM_LOGS_REQUESTED, mSystemLogsRequested);
+            consentIntent.putExtra(BUGREPORT_TOGGLE_ON_BY_DEFAULT, setBugreportSwitchOnByDefault);
             consentIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
             try {
