@@ -111,7 +111,9 @@ final class TvFeedbackBugreportHelper {
         @Override
         public void onError(@BugreportErrorCode int errorCode) {
             Log.e(TAG, "Error generating bugreport: " + errorCode);
-            mBugreportFile.delete();
+            if (mBugreportFile != null) {
+                mBugreportFile.delete();
+            }
             try {
                 mCallback.onBugreportError(errorCode);
             } catch (RemoteException ex) {
@@ -122,7 +124,9 @@ final class TvFeedbackBugreportHelper {
         @Override
         public void onFinished() {
             int bugreportResultCode = copyBugreportToUri(mBugreportUri);
-            mBugreportFile.delete();
+            if (mBugreportFile != null) {
+                mBugreportFile.delete();
+            }
             try {
                 if (bugreportResultCode == RESULT_CODE_OK) {
                     mCallback.onBugreportFinished();
