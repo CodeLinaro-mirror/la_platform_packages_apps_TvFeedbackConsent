@@ -25,8 +25,10 @@
     <!-- Informational text shown explaining what is included in a bug report [CHAR LIMIT=NONE] -->
     <string name="feedback_bugreport_legal_display_text"> The bug report (from %1$s) includes data such as usernames, location, device IDs, and network info in order to help Google understand and fix the issue.</string>
 
-    <!-- Next button text. [CHAR LIMIT=NONE] -->
-    <string name="next">Next</string>
+    <!-- Submit feedback button text. [CHAR LIMIT=NONE] -->
+    <string name="submit_feedback">Submit</string>
+    <!-- Cancel button text. [CHAR LIMIT=NONE] -->
+    <string name="cancel_feedback">Cancel</string>
     <!-- View System Logs button text [CHAR LIMIT=35] -->
     <string name="feedback_view_system_logs_button_text">View system logs</string>
     <!-- View Logs System Logs dialog title [CHAR LIMIT=35] -->
@@ -37,4 +39,9 @@
     <string name="annotated_back_indicator_string">Press BACK button to go back.</string>
     <!-- Loading text.  -->
     <string name="loading">Loading</string>
+    <!-- Feedback submitted notification text.  -->
+    <string name="feedback_submitted_notification">Thank you for the feedback</string>
+    <!-- Feedback cancelled notification text.  -->
+    <string name="feedback_cancelled_notification">Feedback cancelled</string>
+
 </resources>
