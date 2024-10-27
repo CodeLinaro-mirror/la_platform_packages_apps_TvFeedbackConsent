@@ -37,4 +37,7 @@
   <!-- Required to trigger action 'bug report capture' in ActivityManagerService -->
   <uses-permission android:name="android.permission.READ_LOGS" />
   <uses-permission android:name="android.permission.DUMP" />
+
+   <!--    Required for skipping the bugreport consent popup displayed by the OS  -->
+  <uses-permission android:name="android.permission.CAPTURE_CONSENTLESS_BUGREPORT_DELEGATED_CONSENT" />
 </manifest>
