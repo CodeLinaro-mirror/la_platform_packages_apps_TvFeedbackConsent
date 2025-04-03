@@ -151,6 +151,12 @@ public class TvFeedbackConsentActivity extends Activity implements
         viewLogsDialog.updateRecyclerView(systemLogs);
     }
 
+    @Override
+    public void onDumpsysReady() {
+    //   TODO: Add dumpsys to the dialog
+        Log.i(TAG, "onDumpsysReady");
+    }
+
     private void onSendFeedbackButtonClicked(View view) {
         sendLogs = ((Switch) requireViewById(R.id.system_logs_switch)).isChecked();
         sendBugreport = ((Switch) requireViewById(R.id.bugreport_switch)).isChecked();

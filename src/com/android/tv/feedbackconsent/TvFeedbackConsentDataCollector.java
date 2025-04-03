@@ -12,9 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Generates and returns diagnostic data (such as logs, dumpsys, etc) from a device.
- */
+/** Generates and returns diagnostic data (such as logs, dumpsys, etc) from a device. */
 final class TvFeedbackConsentDataCollector {
 
     private static final String TAG = TvFeedbackConsentDataCollector.class.getSimpleName();
@@ -90,9 +88,10 @@ final class TvFeedbackConsentDataCollector {
      * @hide
      */
     interface TvFeedbackConsentDataCollectorCallback {
-        /**
-         * Callback invoked when system Logs are ready
-         */
+        /** Callback invoked when system Logs are ready */
         void onSystemLogsReady();
+
+        /** Callback invoked when dumpsys is ready */
+        void onDumpsysReady();
     }
 }
