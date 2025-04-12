@@ -199,6 +199,7 @@ public final class TvFeedbackConsentService extends Service {
             consentIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
             try {
+                Log.d(TAG, "Displaying UI to request user consent.");
                 TvFeedbackConsentService.this.startActivity(consentIntent);
             } catch (ActivityNotFoundException e) {
                 Log.e(TAG, "Error starting activity", e);
