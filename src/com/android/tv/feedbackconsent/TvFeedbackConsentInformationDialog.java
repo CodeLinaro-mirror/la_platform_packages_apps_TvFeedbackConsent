@@ -21,15 +21,15 @@ import android.annotation.StyleRes;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,10 +40,11 @@ public class TvFeedbackConsentInformationDialog extends Dialog {
     private final int mLayoutId;
     private final TvFeedbackConsentRecyclerViewAdapter mAdapter;
 
-    public TvFeedbackConsentInformationDialog(@NonNull Context context,
-                                              @StyleRes int themeResId,
-                                              @LayoutRes int layoutId,
-                                              List<String> recyclerViewContent) {
+    public TvFeedbackConsentInformationDialog(
+            @NonNull Context context,
+            @StyleRes int themeResId,
+            @LayoutRes int layoutId,
+            List<String> recyclerViewContent) {
         super(context, themeResId);
         mLayoutId = layoutId;
         mAdapter = new TvFeedbackConsentRecyclerViewAdapter(recyclerViewContent);
@@ -74,10 +75,10 @@ public class TvFeedbackConsentInformationDialog extends Dialog {
         mAdapter.notifyDataSetChanged();
     }
 
-    private static final class TvFeedbackConsentRecyclerViewAdapter extends
-            RecyclerView.Adapter<TvFeedbackConsentRecyclerViewAdapter.ViewHolder> {
+    private static final class TvFeedbackConsentRecyclerViewAdapter
+            extends RecyclerView.Adapter<TvFeedbackConsentRecyclerViewAdapter.ViewHolder> {
 
-        private List<String> mViewData = new ArrayList<>(0);;
+        private List<String> mViewData = new ArrayList<>(0);
 
         TvFeedbackConsentRecyclerViewAdapter(List<String> viewData) {
             mViewData.addAll(viewData);
@@ -104,8 +105,9 @@ public class TvFeedbackConsentInformationDialog extends Dialog {
         @NonNull
         @Override
         public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int viewType) {
-            View v = LayoutInflater.from(viewGroup.getContext())
-                    .inflate(R.layout.text_line_item, viewGroup, /* attachToRoot= */ false);
+            View v =
+                    LayoutInflater.from(viewGroup.getContext())
+                            .inflate(R.layout.text_line_item, viewGroup, /* attachToRoot= */ false);
 
             return new ViewHolder(v);
         }
