@@ -30,10 +30,7 @@
     <string name="loading" msgid="1709842456101615353">"معلومات لوڈ ہو رہی ہے"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"آپ کے تاثرات کا شکریہ"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"تاثرات کو منسوخ کر دیا گیا"</string>
-    <!-- no translation found for feedback_consent_service_title (2693494942558988114) -->
-    <skip />
-    <!-- no translation found for gathering_diagnostic_information (5670819935608675354) -->
-    <skip />
-    <!-- no translation found for notification_channel_name (1738303537490314010) -->
-    <skip />
+    <string name="feedback_consent_service_title" msgid="2693494942558988114">"‫TV تاثرات کی منظوری کی سروس"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"تشخیصی معلومات جمع کی جا رہی ہیں"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"‫TV کے تاثرات"</string>
 </resources>
