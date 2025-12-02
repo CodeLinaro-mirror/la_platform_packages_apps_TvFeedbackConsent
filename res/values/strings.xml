@@ -44,4 +44,10 @@
     <!-- Feedback cancelled notification text.  -->
     <string name="feedback_cancelled_notification">Feedback cancelled</string>
 
+    <!-- Title for foreground service notification [CHAR_LIMIT=40] -->
+    <string name="feedback_consent_service_title">TV Feedback Consent Service</string>
+    <!-- Text for foreground service notification [CHAR_LIMIT=NONE] -->
+    <string name="gathering_diagnostic_information">Gathering diagnostic information</string>
+    <!-- Notification channel name for feedback consent service [CHAR_LIMIT=40] -->
+    <string name="notification_channel_name">TV Feedback</string>
 </resources>
