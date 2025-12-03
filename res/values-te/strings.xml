@@ -30,10 +30,7 @@
     <string name="loading" msgid="1709842456101615353">"లోడ్ అవుతోంది"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"ఫీడ్‌బ్యాక్‌ను అందించినందుకు ధన్యవాదాలు"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"ఫీడ్‌బ్యాక్ రద్దయ్యింది"</string>
-    <!-- no translation found for feedback_consent_service_title (2693494942558988114) -->
-    <skip />
-    <!-- no translation found for gathering_diagnostic_information (5670819935608675354) -->
-    <skip />
-    <!-- no translation found for notification_channel_name (1738303537490314010) -->
-    <skip />
+    <string name="feedback_consent_service_title" msgid="2693494942558988114">"టీవీ ఫీడ్‌బ్యాక్ సమ్మతి సర్వీస్"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"సమస్య విశ్లేషణ సమాచారాన్ని సేకరిస్తోంది"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"టీవీ ఫీడ్‌బ్యాక్"</string>
 </resources>
