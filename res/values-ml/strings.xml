@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"ലോഡ് ചെയ്യുന്നു"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"നിങ്ങളുടെ ഫീഡ്‌ബാക്കിന് നന്ദി"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"ഫീഡ്‌ബാക്ക് റദ്ദാക്കി"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"ടിവി ഫീഡ്‌ബാക്ക് സമ്മത സേവനം"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"ഡയഗ്‌നോസ്‌റ്റിക് വിവരങ്ങൾ ശേഖരിക്കുന്നു"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"ടിവി ഫീഡ്ബാക്ക്"</string>
 </resources>

@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"ဖွင့်နေသည်"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"အကြံပြုသည့်အတွက် ကျေးဇူးတင်ပါသည်"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"အကြံပြုချက်ကို ပယ်ဖျက်လိုက်သည်"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"TV အကြံပြုချက် သဘောတူညီခြင်း ဝန်ဆောင်မှု"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"အမှားရှာဖွေမှုဆိုင်ရာ အချက်အလက်များ စုဆောင်းနေသည်"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"TV အကြံပြုချက်"</string>
 </resources>
