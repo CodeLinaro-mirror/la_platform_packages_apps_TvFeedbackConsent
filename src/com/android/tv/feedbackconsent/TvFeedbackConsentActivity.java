@@ -32,7 +32,7 @@ import android.os.Bundle;
 import android.os.ResultReceiver;
 import android.util.Log;
 import android.view.View;
-import android.widget.Switch;
+import com.google.android.material.materialswitch.MaterialSwitch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -101,8 +101,8 @@ public class TvFeedbackConsentActivity extends Activity
             View systemLogsRow = requireViewById(R.id.system_logs_row);
             systemLogsRow.setVisibility(View.VISIBLE);
             View systemLogsSwitch = requireViewById(R.id.system_logs_switch);
-            systemLogsSwitch.setOnFocusChangeListener(
-                    (v, focused) -> systemLogsRow.setSelected(focused));
+            systemLogsRow.setOnClickListener(
+                    v -> ((MaterialSwitch) systemLogsSwitch).toggle());
             prepareSystemLogsDialog();
         }
 
@@ -118,13 +118,13 @@ public class TvFeedbackConsentActivity extends Activity
             TextView bugreportLegalTextView = requireViewById(R.id.bugreport_legal_text);
             bugreportLegalTextView.setText(formattedBugreportLegalText);
 
-            Switch bugreportSwitch = requireViewById(R.id.bugreport_switch);
-            bugreportSwitch = requireViewById(R.id.bugreport_switch);
+            MaterialSwitch bugreportSwitch = requireViewById(R.id.bugreport_switch);
+
             if (setBugreportSwitchOnByDefault) {
                 bugreportSwitch.setChecked(true);
             }
-            bugreportSwitch.setOnFocusChangeListener(
-                    (v, focused) -> bugreportRow.setSelected(focused));
+            bugreportSwitch.setOnFocusChangeListener(null);
+            bugreportRow.setOnClickListener(v -> bugreportSwitch.toggle());
         }
     }
 
@@ -158,8 +158,8 @@ public class TvFeedbackConsentActivity extends Activity
     }
 
     private void onSendFeedbackButtonClicked(View view) {
-        sendLogs = ((Switch) requireViewById(R.id.system_logs_switch)).isChecked();
-        sendBugreport = ((Switch) requireViewById(R.id.bugreport_switch)).isChecked();
+        sendLogs = ((MaterialSwitch) requireViewById(R.id.system_logs_switch)).isChecked();
+        sendBugreport = ((MaterialSwitch) requireViewById(R.id.bugreport_switch)).isChecked();
 
         Toast.makeText(
                         view.getContext(),
