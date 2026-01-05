@@ -47,8 +47,13 @@ android_library {
         "androidx.leanback_leanback-preference",
         "androidx.leanback_leanback",
         "androidx.recyclerview_recyclerview",
+        "tfc_flags_lib",
     ],
+    system_ext_specific: true,
     manifest: "AndroidManifest.xml",
+    flags_packages: [
+        "tfc_flags",
+    ],
 }
 
 android_app {

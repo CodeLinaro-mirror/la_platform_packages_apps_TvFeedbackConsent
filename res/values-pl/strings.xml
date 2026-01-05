@@ -30,4 +30,7 @@
     <string name="loading" msgid="1709842456101615353">"Wczytuję"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"Dziękujemy za opinię"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Przesyłanie opinii zostało anulowane"</string>
+    <string name="feedback_consent_service_title" msgid="2693494942558988114">"Usługa zgody na opinie o telewizji"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"Zbieram informacje diagnostyczne"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"Opinie o telewizji"</string>
 </resources>

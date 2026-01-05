@@ -30,4 +30,7 @@
     <string name="loading" msgid="1709842456101615353">"Жүктеліп жатыр"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"Пікір жібергеніңіз үшін рақмет!"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Пікір жіберуден бас тартылды."</string>
+    <string name="feedback_consent_service_title" msgid="2693494942558988114">"Пікір жіберуге келісім беру қызметі"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"Диагностикалық ақпарат жиналып жатыр"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"Теледидар туралы пікір"</string>
 </resources>

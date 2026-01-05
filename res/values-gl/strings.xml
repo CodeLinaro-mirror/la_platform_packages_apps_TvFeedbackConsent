@@ -30,4 +30,7 @@
     <string name="loading" msgid="1709842456101615353">"Cargando"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"Grazas polos teus comentarios"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Canceláronse os comentarios"</string>
+    <string name="feedback_consent_service_title" msgid="2693494942558988114">"Consentimento de comentarios de TV"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"Recompilando información de diagnóstico"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"Comentarios de televisión"</string>
 </resources>

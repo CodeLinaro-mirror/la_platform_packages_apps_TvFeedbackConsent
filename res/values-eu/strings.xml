@@ -30,4 +30,7 @@
     <string name="loading" msgid="1709842456101615353">"Kargatzen"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"Eskerrik asko oharrak bidaltzeagatik"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Bertan behera utzi da oharrak bidaltzeko prozesua"</string>
+    <string name="feedback_consent_service_title" msgid="2693494942558988114">"Telebistari buruzko oharrak bidaltzeko baimenen zerbitzua"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"Diagnostikoari buruzko informazioa biltzen"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"Telebistari buruzko oharrak"</string>
 </resources>
