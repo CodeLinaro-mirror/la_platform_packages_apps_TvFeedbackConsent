@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"Laadimine"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"Täname teid tagasiside eest!"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Tagasiside on tühistatud"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"TV tagasiside nõusolekuteenus"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"Diagnostikateabe kogumine"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"TV tagasiside"</string>
 </resources>

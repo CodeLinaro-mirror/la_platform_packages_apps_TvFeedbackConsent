@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"読み込んでいます"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"フィードバックをお寄せいただきありがとうございました"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"フィードバックの送信をキャンセルしました"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"テレビに関するフィードバック同意サービス"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"診断情報の収集"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"テレビに関するフィードバック"</string>
 </resources>

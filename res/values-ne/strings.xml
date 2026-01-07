@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"लोड हुँदै छ"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"प्रतिक्रिया दिनुभएकामा धन्यवाद"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"प्रतिक्रिया रद्द भयो"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"टिभीसम्बन्धी प्रतिक्रिया दिने सहमतिसम्बन्धी सेवा"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"डाइग्नोस्टिक जानकारी सङ्कलन गरिँदै छ"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"टिभीसम्बन्धी प्रतिक्रिया"</string>
 </resources>
