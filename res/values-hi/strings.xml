@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"लोड हो रहा है"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"सुझाव/राय देने या शिकायत करने के लिए धन्यवाद"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"सुझाव/शिकायत/राय को रद्द किया गया"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"टीवी के लिए फ़ीडबैक पर सहमति देने की सेवा"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"गड़बड़ी की जानकारी इकट्ठा की जा रही है"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"टीवी के लिए फ़ीडबैक"</string>
 </resources>

@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"ಲೋಡ್ ಆಗುತ್ತಿದೆ"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"ನಿಮ್ಮ ಫೀಡ್‌ಬ್ಯಾಕ್‌ಗೆ ಧನ್ಯವಾದಗಳು"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"ಫೀಡ್‌ಬ್ಯಾಕ್ ಅನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"ಟಿವಿ ಫೀಡ್‌ಬ್ಯಾಕ್ ಸಮ್ಮತಿಗೆ ಸಂಬಂಧಿಸಿದ ಸೇವೆ"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"ಡಯಾಗ್ನಾಸ್ಟಿಕ್ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲಾಗುತ್ತಿದೆ"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"ಟಿವಿ ಫೀಡ್‌ಬ್ಯಾಕ್"</string>
 </resources>

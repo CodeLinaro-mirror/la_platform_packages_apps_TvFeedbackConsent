@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"로드 중"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"의견을 주셔서 감사합니다."</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"의견 제출 취소함"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"TV 관련 의견 동의 서비스"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"진단 정보 수집"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"TV 관련 의견"</string>
 </resources>
