@@ -47,6 +47,7 @@ android_library {
         "androidx.leanback_leanback-preference",
         "androidx.leanback_leanback",
         "androidx.recyclerview_recyclerview",
+        "com.google.android.material_material",
         "tfc_flags_lib",
     ],
     system_ext_specific: true,

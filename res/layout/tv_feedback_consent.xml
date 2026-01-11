@@ -51,10 +51,9 @@
         android:layout_height="wrap_content"
         android:padding="10dp"
         android:layout_marginTop="19dp"
-        android:addStatesFromChildren="true"
         android:background="@drawable/feedback_consent_action_background"
         android:clickable="true"
-        android:focusable="false"
+        android:focusable="true"
         android:orientation="horizontal"
         android:stateListAnimator="@animator/feedback_consent_action_animator"
         android:visibility="gone" >
@@ -64,25 +63,30 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="0.2"
+          android:duplicateParentState="true"
           android:orientation="vertical">
         <TextView
             android:id="@+id/system_logs_title_text"
             style="@style/FeedbackConsentRowTitleText"
+            android:duplicateParentState="true"
             android:text="@string/feedback_system_logs_title_text" />
         <TextView
             android:id="@+id/system_logs_legal_text"
             style="@style/FeedbackConsentRowLegalText"
+            android:duplicateParentState="true"
             android:text="@string/feedback_system_logs_legal_text" />
       </LinearLayout>
 
       <!-- System Logs toggle -->
-      <Switch
+      <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/system_logs_switch"
           style="@style/FeedbackConsentSwitch"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:checked="true"
-          android:focusable="true"
+          android:clickable="false"
+          android:focusable="false"
+          android:duplicateParentState="true"
           android:nextFocusRight="@id/send_feedback_button"
           android:nextFocusDown="@id/bugreport_switch" />
       <!-- End: System Logs toggle -->
@@ -97,10 +101,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="19dp"
         android:padding="10dp"
-        android:addStatesFromChildren="true"
         android:background="@drawable/feedback_consent_action_background"
         android:clickable="true"
-        android:focusable="false"
+        android:focusable="true"
         android:orientation="horizontal"
         android:stateListAnimator="@animator/feedback_consent_action_animator"
         android:visibility="gone" >
@@ -110,24 +113,29 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="0.2"
+          android:duplicateParentState="true"
           android:orientation="vertical">
         <TextView
             android:id="@+id/bugreport_title_text"
             style="@style/FeedbackConsentRowTitleText"
+            android:duplicateParentState="true"
             android:text="@string/feedback_bugreport_title_text" />
         <TextView
             android:id="@+id/bugreport_legal_text"
-            style="@style/FeedbackConsentRowLegalText" />
+            style="@style/FeedbackConsentRowLegalText"
+            android:duplicateParentState="true" />
       </LinearLayout>
 
       <!-- Bugreport toggle -->
-      <Switch
+      <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/bugreport_switch"
           style="@style/FeedbackConsentSwitch"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:checked="false"
-          android:focusable="true"
+          android:clickable="false"
+          android:focusable="false"
+          android:duplicateParentState="true"
           android:nextFocusRight="@id/send_feedback_button"
           android:nextFocusUp="@id/system_logs_switch" />
       <!-- End: Bugreport toggle -->
