@@ -16,7 +16,7 @@
 
 <resources>
 
-  <style name="FeedbackConsentTheme" parent="@style/Theme.Leanback">
+  <style name="FeedbackConsentTheme" parent="Theme.Material3.DayNight.NoActionBar">
     <item name="android:colorBackground">@color/feedback_screen_dark_background</item>
     <item name="android:windowContentOverlay">@null</item>
     <item name="android:windowNoTitle">true</item>
@@ -55,7 +55,7 @@
 
   </style>
 
-  <style name="FeedbackConsentSwitch" parent="android:style/Widget.Button">
+  <style name="FeedbackConsentSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">
       @dimen/feedback_consent_action_button_height
@@ -68,9 +68,9 @@
     <item name="android:drawablePadding">
       @dimen/feedback_consent_action_button_drawable_padding
     </item>
-    <item name="android:thumbTint">@drawable/feedback_consent_switch_thumb
+    <item name="thumbTint">@drawable/feedback_consent_switch_thumb
     </item>
-    <item name="android:trackTint">@drawable/feedback_consent_switch_track
+    <item name="trackTint">@drawable/feedback_consent_switch_track
     </item>
     <item name="android:background">@color/google_transparent</item>
   </style>
