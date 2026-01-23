@@ -30,7 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"正在載入"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"多謝提供意見"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"已取消意見"</string>
-    <string name="feedback_consent_service_title" msgid="2693494942558988114">"電視意見同意服務"</string>
     <string name="gathering_diagnostic_information" msgid="5670819935608675354">"正在收集診斷資料"</string>
     <string name="notification_channel_name" msgid="1738303537490314010">"電視意見"</string>
 </resources>
