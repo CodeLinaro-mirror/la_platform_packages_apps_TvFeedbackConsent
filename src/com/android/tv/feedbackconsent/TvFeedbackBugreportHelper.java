@@ -142,7 +142,7 @@ final class TvFeedbackBugreportHelper {
 
         private int copyBugreportToUri(Uri bugreportUri) {
             try (OutputStream out =
-                    mContext.getContentResolver().openOutputStream(bugreportUri, "wt")) {
+                    mContext.getContentResolver().openOutputStream(bugreportUri, "w")) {
                 Files.copy(Path.of(mBugreportFile.getPath()), out);
             } catch (FileNotFoundException e) {
                 Log.e(TAG, "Uri file not found", e);
