@@ -16,9 +16,7 @@
 
 package com.android.tv.feedbackconsent;
 
-/**
- * Constants for Feedback consent results.
- */
+/** Constants for Feedback consent results. */
 public final class TvFeedbackConstants {
 
     public static final String BUGREPORT_CONSENT = "BUGREPORT_CONSENT";

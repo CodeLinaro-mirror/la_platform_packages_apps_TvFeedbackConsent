@@ -30,4 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"Зарежда се"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"Благодарим ви за отзивите"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Отзивите бяха анулирани"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"Събира се диагностична информация"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"TV Feedback"</string>
 </resources>

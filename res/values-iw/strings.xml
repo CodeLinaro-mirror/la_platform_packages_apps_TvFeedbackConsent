@@ -30,4 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"בטעינה"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"תודה על המשוב"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"המשוב בוטל"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"המערכת אוספת פרטי אבחון"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"משוב על הטלוויזיה"</string>
 </resources>

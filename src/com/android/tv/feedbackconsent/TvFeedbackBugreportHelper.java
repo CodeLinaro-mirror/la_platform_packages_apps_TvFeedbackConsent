@@ -19,14 +19,14 @@ package com.android.tv.feedbackconsent;
 import static com.android.tv.feedbackconsent.TvFeedbackConstants.RESULT_CODE_OK;
 
 import android.content.Context;
+import android.net.Uri;
 import android.os.BugreportManager;
+import android.os.BugreportManager.BugreportCallback;
 import android.os.BugreportParams;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.os.RemoteException;
-import android.os.BugreportManager.BugreportCallback;
-import android.net.Uri;
 import android.util.Log;
 
 import androidx.annotation.Nullable;
@@ -52,38 +52,38 @@ final class TvFeedbackBugreportHelper {
         cacheDir = mContext.getCacheDir();
     }
 
-    void startBugreport(boolean bugreportConsented,
-                        ITvDiagnosticInformationManagerCallback callback, Uri bugreportUri) {
+    void startBugreport(
+            boolean bugreportConsented,
+            ITvDiagnosticInformationManagerCallback callback,
+            Uri bugreportUri) {
         BugreportCallbackImpl bugreportCallback = new BugreportCallbackImpl(callback, bugreportUri);
 
         if (!bugreportConsented) {
             Log.d(TAG, "User denied consent to share bugreport");
-            bugreportCallback.onError(
-                BugreportCallback.BUGREPORT_ERROR_USER_DENIED_CONSENT);
+            bugreportCallback.onError(BugreportCallback.BUGREPORT_ERROR_USER_DENIED_CONSENT);
             return;
         }
 
         BugreportManager bugreportManager = mContext.getSystemService(BugreportManager.class);
         if (bugreportManager == null) {
             Log.e(TAG, "BugreportManager is not available");
-            bugreportCallback.onError(
-                BugreportCallback.BUGREPORT_ERROR_RUNTIME);
+            bugreportCallback.onError(BugreportCallback.BUGREPORT_ERROR_RUNTIME);
             return;
         }
 
         ParcelFileDescriptor bugreportFd = createBugreportFile();
         if (bugreportFd == null) {
             Log.e(TAG, "Bugreport file descriptor could not be created.");
-            bugreportCallback.onError(
-                BugreportCallback.BUGREPORT_ERROR_RUNTIME);
+            bugreportCallback.onError(BugreportCallback.BUGREPORT_ERROR_RUNTIME);
             return;
         }
 
-        bugreportManager.startBugreport(bugreportFd,
-            /* screenshotFd= */ null,
-            new BugreportParams(BugreportParams.BUGREPORT_MODE_FULL),
-            runnable -> new Handler(Looper.getMainLooper()).post(runnable),
-            bugreportCallback);
+        bugreportManager.startBugreport(
+                bugreportFd,
+                /* screenshotFd= */ null,
+                new BugreportParams(BugreportParams.BUGREPORT_MODE_FULL),
+                runnable -> new Handler(Looper.getMainLooper()).post(runnable),
+                bugreportCallback);
     }
 
     @Nullable
@@ -91,8 +91,8 @@ final class TvFeedbackBugreportHelper {
         try {
             mBugreportFile = File.createTempFile(BUGREPORT_FILENAME, null, cacheDir);
             return ParcelFileDescriptor.open(
-                mBugreportFile,
-                ParcelFileDescriptor.MODE_WRITE_ONLY | ParcelFileDescriptor.MODE_APPEND);
+                    mBugreportFile,
+                    ParcelFileDescriptor.MODE_WRITE_ONLY | ParcelFileDescriptor.MODE_APPEND);
         } catch (IOException e) {
             Log.e(TAG, "Error creating file " + BUGREPORT_FILENAME, e);
         }
@@ -141,8 +141,8 @@ final class TvFeedbackBugreportHelper {
         }
 
         private int copyBugreportToUri(Uri bugreportUri) {
-            try (OutputStream out = mContext.getContentResolver()
-                .openOutputStream(bugreportUri, "w")) {
+            try (OutputStream out =
+                    mContext.getContentResolver().openOutputStream(bugreportUri, "wt")) {
                 Files.copy(Path.of(mBugreportFile.getPath()), out);
             } catch (FileNotFoundException e) {
                 Log.e(TAG, "Uri file not found", e);

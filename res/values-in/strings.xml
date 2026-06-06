@@ -30,4 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"Memuat"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"Terima kasih atas masukan Anda"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"Masukan dibatalkan"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"Mengumpulkan informasi diagnostik"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"Masukan TV"</string>
 </resources>

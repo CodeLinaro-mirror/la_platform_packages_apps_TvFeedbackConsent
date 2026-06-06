@@ -30,4 +30,6 @@
     <string name="loading" msgid="1709842456101615353">"ଲୋଡ ହେଉଛି"</string>
     <string name="feedback_submitted_notification" msgid="2091110739239324334">"ମତାମତ ପାଇଁ ଆପଣଙ୍କୁ ଧନ୍ୟବାଦ"</string>
     <string name="feedback_cancelled_notification" msgid="3546449996074615061">"ମତାମତକୁ ବାତିଲ କରାଯାଇଛି"</string>
+    <string name="gathering_diagnostic_information" msgid="5670819935608675354">"ଡାଇଗ୍ନୋଷ୍ଟିକ୍ସ ସୂଚନା ସଂଗ୍ରହ କରାଯାଉଛି"</string>
+    <string name="notification_channel_name" msgid="1738303537490314010">"ଟିଭି ମତାମତ"</string>
 </resources>

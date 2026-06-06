@@ -1,0 +1,9 @@
+package: "com.android.tv.feedbackconsent"
+container: "system_ext"
+
+flag {
+    name: "enable_tfc_foreground_service"
+    namespace: "tv_settings"
+    description: "Enables a Foreground Service for TvFeedbackConsent"
+    bug: "394104955"
+}
